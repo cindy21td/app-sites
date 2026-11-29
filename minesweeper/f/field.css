@@ -1,0 +1,21 @@
+/* The shared field code, set like a control description on the app's orienteering map. */
+.fieldcode {
+  border-left: 4px solid #8a2c8f;
+  padding: 4px 0 4px 16px;
+  margin: 24px 0;
+}
+.fieldcode code {
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+.what {
+  opacity: 0.8;
+}
+[hidden] {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  .fieldcode {
+    border-left-color: #c77fd0;
+  }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://tools.applemarketingtools.com; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <title>A field for you · Shortfield</title>
+    <meta
+      name="description"
+      content="A Shortfield Minesweeper field someone cleared and sent you. Play the same field and compare clicks."
+    />
+    <meta name="apple-itunes-app" content="app-id=6837016087" />
+    <script src="field.js"></script>
+    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="field.css" />
+  </head>
+  <body>
+    <main>
+      <p class="label">Shortfield Minesweeper</p>
+      <h1 id="title">A field for you</h1>
+      <p class="lead" id="lead">
+        Someone cleared this Minesweeper field and sent it to you. Play the same mines, first click and all, and compare
+        clicks.
+      </p>
+
+      <div id="code-wrap" class="fieldcode" hidden>
+        <p class="label">Field code</p>
+        <p><code id="code"></code></p>
+        <p id="what" class="what"></p>
+        <p id="copy-wrap" hidden><button id="copy" class="button" type="button">Copy code</button></p>
+      </div>
+
+      <p id="newer" hidden>This code comes from a newer version of Shortfield. Update the app, then play it.</p>
+      <p id="bad" hidden>
+        This link doesn't hold a field code Shortfield can read. Ask whoever sent it to share it again.
+      </p>
+
+      <p id="how">
+        In Shortfield, tap the grid button above the board, choose <strong>Play a code…</strong> and paste the code.
+        When you clear it, the app draws a short route over the same field so you can see where clicks went.
+      </p>
+      <p>
+        <a href="https://apps.apple.com/app/id6837016087"
+          ><img
+            src="https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/en-us?size=250x83"
+            alt="Download on the App Store"
+            width="150"
+            height="50"
+        /></a>
+      </p>
+
+      <ul class="links">
+        <li><a href="../">About the game</a></li>
+        <li><a href="../privacy">Privacy</a></li>
+      </ul>
+    </main>
+    <footer>Crane</footer>
+  </body>
+</html>
