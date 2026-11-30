@@ -305,3 +305,17 @@ body.hub .more {
     padding: 6px 12px;
   }
 }
+main figure {
+  margin: 28px 0;
+}
+main figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+main figcaption {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 8px;
+}
