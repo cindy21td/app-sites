@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round to Rectangular Duct Calculator: Equivalent Sizes by Depth</title>
+<meta name="description" content="Convert a round duct to rectangular sizes for every depth: Huebscher equivalent diameter, real velocity and friction at your airflow, and aspect-ratio warnings. US and metric.">
+<meta name="apple-itunes-app" content="app-id=6817058570">
+<link rel="canonical" href="https://curiouscrane.dev/ductulator/round-to-rectangular/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Round to rectangular duct calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","description":"Rectangular duct sizes equivalent to a round duct at every depth, with equivalent diameter, velocity, friction rate and aspect ratio. US and metric units.","inLanguage":"en","url":"https://curiouscrane.dev/ductulator/round-to-rectangular/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Crane","url":"https://curiouscrane.dev/"}}</script>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../tools.css">
+</head>
+<body>
+<main>
+<p class="label"><a href="../">iPhone app</a> · Free tool</p>
+<h1>Round to rectangular duct</h1>
+<p class="lead">Every rectangle that carries the same air as your round duct, one row per depth, with what it really does at your airflow.</p>
+<ul class="tools-nav">
+<li><a href="../duct-size-calculator/">Duct size</a></li>
+<li><a href="./" aria-current="page">Round to rectangular</a></li>
+<li><a href="../friction-rate-chart/">Friction rate chart</a></li>
+</ul>
+
+<form class="tool" id="f" autocomplete="off" onsubmit="return false">
+<div class="field" style="margin-bottom:14px">
+<span class="legend">Units</span>
+<div class="seg" role="radiogroup" aria-label="Units">
+<input type="radio" name="u" id="u-ip" value="ip" checked><label for="u-ip">US (CFM, in)</label>
+<input type="radio" name="u" id="u-si" value="si"><label for="u-si">Metric (L/s, mm)</label>
+</div>
+</div>
+<div class="field" style="margin-bottom:14px">
+<span class="legend">Start from</span>
+<div class="seg" role="radiogroup" aria-label="Start from">
+<input type="radio" name="src" id="src-d" value="d" checked><label for="src-d">A round size</label>
+<input type="radio" name="src" id="src-fr" value="fr"><label for="src-fr">A friction rate</label>
+</div>
+</div>
+<div class="fields">
+<div class="field"><label for="cfm">Airflow</label><div class="input"><input id="cfm" inputmode="decimal" value="1200"><span class="unit" data-unit="airflow">CFM</span></div></div>
+<div class="field" id="dField"><label for="d">Round duct</label><div class="input"><input id="d" inputmode="decimal" value="16"><span class="unit" data-unit="length">in</span></div></div>
+<div class="field" id="frField" hidden><label for="fr">Friction rate</label><div class="input"><input id="fr" inputmode="decimal" value="0.08"><span class="unit" data-unit="friction">in. wg/100 ft</span></div></div>
+<div class="field"><label for="round">Round the width up to</label><div class="input"><select id="round">
+<option value="even">Even inches (shop standard)</option>
+<option value="whole">Whole inches</option>
+</select></div></div>
+<div class="field"><label for="mat">Material (for friction)</label><div class="input"><select id="mat">
+<option value="galvanized">Galvanized steel</option>
+<option value="ductBoard">Fibrous duct board</option>
+</select></div></div>
+<div class="field"><label for="depth">Your depth (optional)</label><div class="input"><input id="depth" inputmode="decimal" placeholder="e.g. 7"><span class="unit" data-unit="length">in</span></div></div>
+</div>
+
+<div class="answer" aria-live="polite">
+<p class="label" id="target">Equivalent to 16 in round</p>
+<div class="scroll"><table id="t"><thead><tr><th>Depth × width</th><th>Equiv. round</th><th>Velocity</th><th>Friction</th><th>Aspect</th></tr></thead><tbody></tbody></table></div>
+<p class="warn" id="warn"></p>
+<p class="note">Rows stop at the square; beyond it the sizes repeat turned on their side. Aspect over 3:1 is marked “high”, over 4:1 “too flat”: flat ducts cost more metal and lose more to friction for the same air.</p>
+</div>
+</form>
+
+<h2>How the sizes are calculated</h2>
+<ul>
+<li><strong>Equivalent diameter</strong> (Huebscher, ASHRAE Fundamentals): De = 1.30 · (a·b)<sup>0.625</sup> ÷ (a + b)<sup>0.25</sup>. A rectangle with this De has the same friction per foot as a round duct of that diameter carrying the same airflow.</li>
+<li>For each depth the calculator solves for the exact width that matches your round size, then rounds the width up to the next even (or whole) inch so the shop can fabricate it. Rounding up means each row carries the air at the same friction or a little less.</li>
+<li><strong>Velocity</strong> is airflow ÷ the rectangle’s real area (a·b), which is why a rectangle runs slower than its equivalent round. <strong>Friction</strong> is Darcy-Colebrook at the row’s equivalent diameter, standard air, roughness 0.0003 ft for galvanized and 0.003 ft for duct board.</li>
+<li>Starting from a friction rate, the round size is the exact diameter for that rate (not the next standard size), the same way the paper duct wheel lines up its rectangular scale.</li>
+</ul>
+<p><strong>Worked example:</strong> 1,200 CFM at 0.08 in/100 ft needs a 15.30 in round. At 12 in deep that is 16.43 in exactly, so 12 × 18 with even rounding (equivalent 15.98 in, 800 fpm, 0.065 in/100 ft) or 12 × 17 with whole inches (15.55 in, 0.074).</p>
+<p class="note">Don’t use the area to convert (a 12 × 16 has the area of a 15.6 in round but the friction of a 15.1 in one). Liner and duct board thickness come off the inside: enter the clear inside size.</p>
+
+<div class="app">
+<p><strong>Converting at the takeoff?</strong> The iPhone app has this table next to the duct sizer, keeps your rounding and material, and works offline.</p>
+<a class="button" href="https://apps.apple.com/app/id6817058570">Get it on the App Store</a>
+</div>
+</main>
+<footer>© 2026 Crane · <a href="../">iPhone app</a> · <a href="mailto:ductulator@curiouscrane.dev">ductulator@curiouscrane.dev</a></footer>
+<script src="../duct-math.js"></script>
+<script>
+(function () {
+  var D = window.DuctMath;
+  var $ = function (id) { return document.getElementById(id); };
+  var units = 'ip';
+  var params = new URLSearchParams(location.search);
+  function storeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function src() { return $('src-fr').checked ? 'fr' : 'd'; }
+
+  function num(id, kind) {
+    var n = D.parsePositive($(id).value);
+    return units === 'si' && n > 0 ? D.fromSi[kind](n) : n;
+  }
+  function put(id, kind, ip, digits) {
+    if (!(ip > 0)) return;
+    $(id).value = String(+(units === 'ip' ? ip : D.toSi[kind](ip)).toFixed(digits[units]));
+  }
+  function labels() {
+    var L = D.UNIT_LABELS[units];
+    document.querySelectorAll('[data-unit]').forEach(function (el) { el.textContent = L[el.getAttribute('data-unit')]; });
+    $('depth').placeholder = units === 'ip' ? 'e.g. 7' : 'e.g. 180';
+  }
+  var len = function (d) { return D.format.nominal(d, units); };
+
+  function render() {
+    var cfm = num('cfm', 'airflow');
+    var material = $('mat').value;
+    var rounding = $('round').value;
+    var L = D.UNIT_LABELS[units];
+    var dEq = src() === 'fr' ? (num('fr', 'friction') > 0 && cfm > 0 ? D.diameterForFriction(cfm, num('fr', 'friction'), material) : NaN) : num('d', 'length');
+    var body = $('t').tBodies[0];
+    if (!(cfm > 0) || !(dEq > 0)) {
+      body.innerHTML = '';
+      $('target').textContent = 'Equivalent to –';
+      $('warn').textContent = 'Enter an airflow and a ' + (src() === 'fr' ? 'friction rate' : 'round size') + ' above zero.';
+      return;
+    }
+    $('warn').textContent = '';
+    $('target').textContent = 'Equivalent to ' + D.format.diameter(dEq, units) + ' ' + L.length + ' round · ' +
+      D.format.velocity(D.velocity(cfm, D.roundArea(dEq)), units) + ' ' + L.velocity + ' in the round';
+    function row(o, pick) {
+      var flag = o.aspectLevel === 'tooFlat' ? ' too flat' : o.aspectLevel === 'high' ? ' high' : '';
+      return '<tr' + (pick ? ' class="pick"' : '') + '><td>' + len(o.side) + ' × ' + len(o.other) + ' ' + L.length + '</td><td>' +
+        D.format.diameter(o.equivalent, units) + '</td><td>' + D.format.velocity(o.velocity, units) + ' ' + L.velocity + '</td><td>' +
+        D.format.friction(o.frictionRate, units) + '</td><td>' + D.format.aspect(o.aspect) + ':1' + flag + '</td></tr>';
+    }
+    var rows = '';
+    var typed = num('depth', 'length');
+    if (typed > 0) rows += row(D.rectForSide(cfm, dEq, typed, rounding, material), true);
+    for (var side = 4; side <= 48; side += 2) {
+      var o = D.rectForSide(cfm, dEq, side, rounding, material);
+      if (o.side > o.other) break;
+      rows += row(o, false);
+    }
+    body.innerHTML = rows;
+    storeSet('duct.units', units);
+  }
+
+  function setUnits(u) {
+    if (u === units) return;
+    var cfm = num('cfm', 'airflow'), d = num('d', 'length'), fr = num('fr', 'friction'), dep = num('depth', 'length');
+    units = u;
+    $('u-' + u).checked = true;
+    labels();
+    put('cfm', 'airflow', cfm, { ip: 0, si: 0 });
+    put('d', 'length', d, { ip: 2, si: 0 });
+    put('fr', 'friction', fr, { ip: 3, si: 2 });
+    put('depth', 'length', dep, { ip: 1, si: 0 });
+  }
+  function setSrc() {
+    $('dField').hidden = src() === 'fr';
+    $('frField').hidden = src() !== 'fr';
+  }
+
+  var startUnits = params.get('u') || storeGet('duct.units');
+  if (startUnits === 'si') setUnits('si');
+  var pc = D.parsePositive(params.get('cfm') || ''), pf = D.parsePositive(params.get('fr') || ''), pd = D.parsePositive(params.get('d') || '');
+  if (pc > 0) put('cfm', 'airflow', pc, { ip: 0, si: 0 });
+  if (pf > 0) { put('fr', 'friction', pf, { ip: 3, si: 2 }); $('src-fr').checked = true; }
+  else if (pd > 0) put('d', 'length', pd, { ip: 2, si: 0 });
+  if (params.get('mat') === 'ductBoard') $('mat').value = 'ductBoard';
+  setSrc();
+
+  document.querySelectorAll('input[name=u]').forEach(function (el) { el.addEventListener('change', function () { setUnits(el.value); render(); }); });
+  document.querySelectorAll('input[name=src]').forEach(function (el) { el.addEventListener('change', function () { setSrc(); render(); }); });
+  ['cfm', 'd', 'fr', 'depth'].forEach(function (id) { $(id).addEventListener('input', render); });
+  ['round', 'mat'].forEach(function (id) { $(id).addEventListener('change', render); });
+  render();
+})();
+</script>
+</body>
+</html>
