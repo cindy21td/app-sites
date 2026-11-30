@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We brought back our 2015 game, and the boss we cut from it</title>
+<meta name="description" content="Run Hero Run came out in 2015. Apple asked us to update it, so we rebuilt it and finally finished its dragon boss. It&#39;s coming in 1.2.">
+<link rel="canonical" href="https://curiouscrane.dev/devlog/run-hero-run-port/">
+<link rel="alternate" type="application/rss+xml" title="Curious Crane devlog" href="https://curiouscrane.dev/devlog/feed.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"We brought back our 2015 game, and the boss we cut from it","datePublished":"2026-11-29","description":"Run Hero Run came out in 2015. Apple asked us to update it, so we rebuilt it and finally finished its dragon boss. It's coming in 1.2.","author":{"@type":"Organization","name":"Curious Crane","url":"https://curiouscrane.dev/"}}</script>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../hub.css?v=b191300d">
+</head>
+<body>
+<main>
+<p class="label"><a href="../">Devlog</a> · 29 November 2026</p>
+<h1>We brought back our 2015 game, and the boss we cut from it</h1>
+<p>Back in November 2015 we put out a little one-tap runner called Run Hero Run. You tap to jump, tap again in the air to jump higher, and land on knights and wizards to squash them. Then we left it alone. For ten years.</p>
+<p>This year Apple let us know it needed an update if it was going to stay on the App Store. Fair enough. So we opened it up again.</p>
+<h2>Digging through the old project</h2>
+<p>The good news: the game code was all still in git, right up to the last commit before release (&quot;Back up&quot;, 11 November 2015).</p>
+<p>The bad news: almost nothing else was. The iPhone launcher, the build files, the art, the font and the sounds had never been committed. There&#39;s no pulling them back out of the app on the store either. It was compiled straight to machine code, so there&#39;s no Java left inside to recover.</p>
+<p>The art turned up in a Google Drive backup from May 2016. The sprite sheet, the font, the theme music and the death sound were all there, plus a few things the game never used: background layers, a bigger version of the title art, a boss theme and four stage backgrounds that never shipped.</p>
+<p>A small surprise along the way: four of the sprites the old code cut out of that sheet reached up to five pixels past its edge. The old engine never complained.</p>
+<h2>Moving it to Godot</h2>
+<p>The game now runs on Godot 4.7. We ported it file by file, so <code>Hero.java</code> became <code>hero.gd</code>, and the rules, timings, spawns and hitboxes came across line by line. It runs at a steady 60 ticks a second, which keeps distances the same as before, since the original counted them in frames.</p>
+<p>Not every sound made it back. The music, the boss theme and the death sound are the originals. Jump, stomp, landing, power-up and combo are stand-ins for now. Most of the originals are in that backup too, so they can go back in later. Fredoka One stands in for the old font, which was lost.</p>
+<h2>The boss we cut</h2>
+<p>Here&#39;s the fun part. In August 2014 we started on a boss: a dragon that comes at you from the top left. Over a few weeks it got a hitbox, a stage of its own, and souls that float up from the enemies you stomp and fly into its jaw. Then, in that last commit before release, all 120 lines of it got deleted. The game shipped without it.</p>
+<p>The code was still sitting in git history, so we brought it back. The rules are the same as in 2015: the dragon creeps in from the left, every soul that reaches its jaw hurts it and pushes it back, and if it gets halfway across the screen it drops on you.</p>
+<p>We did change the tuning. The 2015 dragon started completely off screen and took 10 hits. Now its head is in view from the start, it takes six hits, and each one knocks it further back. A grey ghost calls it in: let one get off the screen and the Devourer comes for you.</p>
+<h2>A friendlier first minute</h2>
+<p>Our first version of the port opened with a card of four rules before you could even tap. That had to go. Now the game teaches you as you play: a ring around the hero when the first knight shows up, a few words like &quot;Tap to jump&quot; or &quot;Land on it&quot;, and when you miss, a hint right by the enemy, like &quot;Tap a little sooner&quot;.</p>
+<p>Getting that right took ten test builds. Every time we played the first minute fresh, we found a lesson waiting for something a new player just wouldn&#39;t do. The double-jump lesson used to wait forever. Now it moves on after four single jumps or 15 seconds. The first ghost used to show up before you&#39;d found your feet. Now there isn&#39;t one for the first three seconds, and the first one can&#39;t hurt you.</p>
+<p>All of this is coming in Run Hero Run 1.2. We can&#39;t wait for you to meet the Devourer.</p>
+<h2>In this post</h2>
+<ul class="links">
+<li><a href="../../run-hero/">Run Hero Run!</a></li>
+</ul>
+</main>
+<footer>© 2026 Curious Crane</footer>
+</body>
+</html>
