@@ -78,3 +78,14 @@ footer {
   text-decoration: none;
   font-weight: 600;
 }
+code {
+  font:
+    0.9em/1.4 Menlo,
+    monospace;
+}
+pre {
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  padding: 12px 16px;
+  overflow-x: auto;
+}
