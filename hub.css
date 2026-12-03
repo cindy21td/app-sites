@@ -1,23 +1,31 @@
-/* Studio hub and devlog, on top of style.css. Afternoon tea, kept quiet: the logo's paper for the page, steeped-tea
-   ink, a milk-tea wash for soft surfaces and one tea-stain accent. The apps' own icons carry the rest of the colour.
-   Evening (dark) is the same table after sunset. Only pages that load hub.css change; app pages keep style.css. */
+/* Studio hub and devlog, on top of style.css. Paper page, steeped-tea ink, and one picture: the pixel watercolor sky
+   (brand/wash-*.png) with the pixel crane in it. The evening (dark) is the same sky after sunset, on navy so the crane's
+   black lines still show. Only pages that load hub.css change; app pages keep style.css. */
 :root {
-  --paper: #f5f1ea; /* the logo's paper, so the crane sits on the page with no box */
+  --paper: #f5f1ea;
   --ink: #2b241f;
   --muted: #74675c;
   --tea: #a8642e;
   --rule: color-mix(in srgb, var(--ink) 13%, var(--paper));
   --soft: color-mix(in srgb, #d9c7ae 30%, var(--paper));
   --icon-edge: color-mix(in srgb, var(--ink) 10%, transparent);
+  --cover: #dff3fa;
+  --sky: url('brand/wash-sky.png');
+  --amber: url('brand/wash-amber.png');
+  --corner: url('brand/wash-corner.png');
   --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #1d1916;
+    --paper: #1b2430;
     --ink: #efe7dc;
-    --muted: #a6988a;
-    --tea: #d9a06c;
-    --soft: color-mix(in srgb, #d9c7ae 8%, var(--paper));
+    --muted: #b3aba2;
+    --tea: #e0aa78;
+    --soft: color-mix(in srgb, #d9c7ae 10%, var(--paper));
+    --cover: #16293b;
+    --sky: url('brand/wash-sky-night.png');
+    --amber: url('brand/wash-amber-night.png');
+    --corner: url('brand/wash-corner-night.png');
   }
 }
 main {
@@ -43,35 +51,6 @@ footer a {
   color: var(--muted);
 }
 
-/* Devlog pages */
-.posts {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.posts li {
-  display: grid;
-  gap: 4px;
-  margin: 0 0 28px;
-}
-.posts time {
-  font-size: 13px;
-  color: var(--muted);
-}
-.posts a {
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 19px;
-  line-height: 1.3;
-  text-decoration: none;
-}
-.posts a:hover {
-  text-decoration: underline;
-}
-.posts .sum {
-  color: var(--muted);
-  max-width: 64ch;
-}
 main img {
   max-width: 100%;
   border-radius: 10px;
@@ -81,18 +60,6 @@ body.hub .mark {
   border-radius: 8px;
 }
 
-/* Hub */
-body.hub main,
-body.hub footer {
-  max-width: 1080px;
-  padding-left: max(24px, env(safe-area-inset-left));
-  padding-right: max(24px, env(safe-area-inset-right));
-}
-body.hub main {
-  border-bottom: 1px solid var(--rule);
-  padding-top: 24px;
-  padding-bottom: 80px;
-}
 body.hub a {
   text-underline-offset: 3px;
 }
@@ -115,94 +82,23 @@ body.hub a {
 body.hub .brand:hover {
   color: var(--ink);
 }
-/* The pixel crane is transparent, 47 x 41 art pixels: shown at exactly one art pixel per CSS pixel so it stays crisp.
-   In the evening it sits on a small card of paper, or its black outline would vanish. */
-.mark {
-  width: 47px;
-  height: 41px;
-  flex: none;
-  image-rendering: pixelated;
-}
 .masthead nav {
   display: flex;
   gap: 22px;
   font-size: 15px;
 }
 .masthead nav a {
-  color: var(--muted);
+  color: var(--ink);
   text-decoration: none;
 }
 .masthead nav a:hover {
   color: var(--ink);
-}
-
-/* Intro: the words on the left, a wall of every app's icon on the right */
-.intro {
-  display: grid;
-  gap: 48px;
-  align-items: center;
-  margin: clamp(48px, 9vw, 104px) 0 clamp(40px, 7vw, 80px);
-}
-.intro h1 {
-  font-size: clamp(38px, 5.2vw, 60px);
-  line-height: 1.08;
-  letter-spacing: -0.015em;
-  font-weight: 500;
-  margin: 0 0 22px;
-}
-.intro p {
-  font-size: 18px;
-  line-height: 1.55;
-  color: var(--muted);
-  max-width: 46ch;
-  margin: 0;
-}
-.wall {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(10px, 1.6vw, 18px);
-}
-.wall a,
-.tile-mark {
-  display: block;
-  aspect-ratio: 1;
-}
-.wall img {
-  width: 100%;
-  height: 100%;
-  transition: transform 0.15s ease;
-}
-.wall a:hover img {
-  transform: translateY(-3px);
-}
-.tile-mark {
-  border-radius: 22.5%;
-  overflow: hidden;
-  background: #f5f1ea;
-  box-shadow: 0 0 0 1px var(--icon-edge);
-}
-.tile-mark img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  box-sizing: border-box;
-  padding: 10%;
-  object-fit: contain;
-}
-@media (min-width: 860px) {
-  .intro {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 470px);
-    gap: 64px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .wall img {
-    transition: none;
-  }
+  text-decoration: underline;
 }
 
 /* Section heads: a quiet serif italic under a hairline, with a short tea-stain stroke where the line starts. */
-body.hub h2 {
+body.hub h2,
+.about h2 {
   font-family: var(--serif);
   font-style: italic;
   font-size: 18px;
@@ -213,7 +109,8 @@ body.hub h2 {
   margin: 72px 0 8px;
   position: relative;
 }
-body.hub h2::before {
+body.hub h2::before,
+.about h2::before {
   content: '';
   position: absolute;
   top: -1px;
@@ -227,7 +124,6 @@ body.hub h2::before {
 /* App icons everywhere */
 .rows img,
 .index img,
-.wall img,
 .noicon {
   display: block;
   border-radius: 22.5%;
@@ -323,9 +219,6 @@ body.hub .get:hover {
   }
 }
 
-body.hub .posts {
-  margin-top: 16px;
-}
 body.hub .more {
   font-size: 14px;
 }
@@ -346,16 +239,6 @@ body.hub .social a:hover {
   color: var(--ink);
   background: var(--soft);
 }
-@media (min-width: 760px) {
-  body.hub .posts li {
-    grid-template-columns: 150px minmax(0, 1fr);
-    column-gap: 24px;
-  }
-  body.hub .posts time {
-    grid-row: span 2;
-    padding-top: 4px;
-  }
-}
 @media (max-width: 520px) {
   .rows li {
     align-items: flex-start;
@@ -374,12 +257,13 @@ body.hub .social a:hover {
   }
 }
 main figure {
-  margin: 28px 0;
+  margin: 36px 0;
 }
 main figure img {
   display: block;
-  width: 100%;
+  max-width: 100%;
   height: auto;
+  margin: 0 auto;
   box-shadow: 0 0 0 1px var(--rule);
 }
 main figcaption {
@@ -387,20 +271,323 @@ main figcaption {
   color: var(--muted);
   margin-top: 8px;
 }
+@media (max-width: 520px) {
+  .masthead {
+    flex-wrap: wrap;
+  }
+}
+
+/* The frame every studio page shares */
+body.studio {
+  overflow-x: clip;
+}
+body.studio main,
+body.studio footer {
+  max-width: 1080px;
+  padding: 24px max(24px, env(safe-area-inset-right)) 80px max(24px, env(safe-area-inset-left));
+}
+body.studio footer {
+  padding-bottom: 32px;
+}
+.masthead {
+  position: relative;
+  z-index: 1;
+}
+/* 47 x 41 art pixels, one per CSS pixel, so the crane stays crisp */
+body.studio .mark {
+  width: 47px;
+  height: 41px;
+  max-width: none;
+  border-radius: 0;
+  flex: none;
+  image-rendering: pixelated;
+}
+
+/* The sky: full width, behind everything, 4 CSS pixels to one art pixel */
+.sky {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 640px;
+  image-rendering: pixelated;
+  background:
+    var(--amber) left bottom / 768px auto no-repeat,
+    var(--sky) right top / 1024px auto no-repeat;
+}
+.sky.short {
+  height: 300px;
+  background: var(--corner) right top / 600px auto no-repeat;
+}
 @media (prefers-color-scheme: dark) {
-  .mark {
-    box-sizing: content-box;
-    background: #f5f1ea;
-    border-radius: 8px;
-    padding: 3px 5px;
+  .hero .sky::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 4px;
+    height: 4px;
+    color: #efe7dc;
+    box-shadow:
+      -40px 356px,
+      24px 428px 0 -1px,
+      112px 492px,
+      -120px 396px 0 -1px,
+      248px 540px 0 -1px,
+      356px 516px,
+      468px 560px,
+      560px 452px 0 -1px,
+      640px 540px,
+      -8px 572px 0 -1px;
+  }
+}
+.hero {
+  position: static;
+  min-height: 560px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 376px;
+  gap: 48px;
+  align-items: center;
+  padding: 60px 0 110px;
+}
+.hero h1 {
+  font-size: clamp(38px, 5.2vw, 60px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin: 0 0 22px;
+  text-wrap: balance;
+}
+.hero p {
+  font-size: 18px;
+  line-height: 1.55;
+  max-width: 44ch;
+  margin: 0;
+}
+main .crane {
+  width: 376px;
+  height: 328px;
+  max-width: none;
+  border-radius: 0;
+  image-rendering: pixelated;
+}
+body.hub .hero + section h2 {
+  margin-top: 24px;
+}
+
+/* Post cards: the newest large, the rest three across */
+.cards {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+  display: grid;
+  gap: 36px 24px;
+}
+.cards a {
+  display: grid;
+  gap: 14px;
+  text-decoration: none;
+}
+.cover {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--cover);
+  box-shadow: 0 0 0 1px var(--icon-edge);
+}
+main .cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+.cover.wash {
+  image-rendering: pixelated;
+  background-image: var(--corner);
+  background-repeat: no-repeat;
+  background-position: right top;
+  background-size: 300px auto;
+}
+main .cover.wash img {
+  width: 88px;
+  height: 88px;
+  border-radius: 22.5%;
+  image-rendering: auto;
+}
+.cards time,
+.cards .t,
+.cards .sum {
+  display: block;
+}
+.cards time {
+  font-size: 13px;
+  color: var(--muted);
+}
+.cards .t {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.3;
+  margin: 4px 0;
+  text-wrap: balance;
+}
+.cards .sum {
+  color: var(--muted);
+  font-size: 15px;
+}
+.cards a:hover .t {
+  text-decoration: underline;
+}
+@media (min-width: 760px) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cards li:first-child {
+    grid-column: 1 / -1;
+  }
+  .cards li:first-child a {
+    grid-template-columns: 3fr 2fr;
+    gap: 36px;
+    align-items: center;
+  }
+  .cards li:first-child .t {
+    font-size: 32px;
+    line-height: 1.16;
+    margin: 8px 0 12px;
+  }
+  .cards li:first-child .cover.wash {
+    background-size: 600px auto;
+  }
+}
+
+/* Devlog index and posts */
+.page-head {
+  padding: 72px 0 24px;
+}
+.page-head h1 {
+  font-size: clamp(38px, 5vw, 56px);
+  margin: 0 0 8px;
+}
+.page-head p {
+  margin: 0;
+  font-size: 18px;
+}
+.prose > * {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.prose > header {
+  max-width: 680px;
+  padding: 88px 0 16px;
+}
+.prose h1 {
+  font-size: clamp(34px, 4.6vw, 50px);
+  line-height: 1.12;
+  margin: 10px 0 16px;
+  text-wrap: balance;
+}
+.prose .when {
+  margin: 0;
+  font-size: 14px;
+}
+.prose .lead {
+  color: var(--muted);
+  font-size: 19px;
+  margin: 0;
+}
+.prose > p {
+  font-size: 18px;
+  line-height: 1.65;
+}
+.prose > h2 {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 600;
+  margin-top: 52px;
+}
+.prose > figure {
+  max-width: 920px;
+}
+.prose figcaption {
+  text-align: center;
+}
+.about {
+  margin-top: 64px;
+}
+.steps {
+  display: grid;
+  gap: 16px;
+  margin-top: 40px;
+}
+.steps a {
+  font-family: var(--serif);
+  font-weight: 600;
+  padding: 16px 18px;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px var(--rule);
+  text-decoration: none;
+}
+.steps a:hover {
+  background: var(--soft);
+}
+.steps span {
+  display: block;
+  font:
+    13px/1.4 -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  color: var(--muted);
+}
+@media (min-width: 620px) {
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+  .steps .next {
+    grid-column: 2;
+    text-align: right;
+  }
+}
+
+/* Small screens: words first, then the crane, with a smaller sky */
+@media (max-width: 900px) {
+  .sky {
+    background:
+      var(--amber) left bottom / 512px auto no-repeat,
+      var(--sky) calc(100% + 200px) -30px / 512px auto no-repeat;
+    height: 780px;
+  }
+  .sky.short {
+    height: 200px;
+    background-position: calc(100% + 60px) -40px;
+    background-size: 300px auto;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 24px;
+    min-height: 750px;
+    padding: 150px 0 40px;
+  }
+  main .crane {
+    width: 235px;
+    height: 205px;
+    justify-self: end;
+  }
+  .page-head {
+    padding-top: 120px;
+  }
+  .prose > header {
+    padding-top: 120px;
   }
 }
 @media (max-width: 520px) {
   .masthead {
     flex-wrap: wrap;
   }
-}
-.wall .tile-mark img {
-  background: none;
-  box-shadow: none;
+  .masthead nav {
+    gap: 16px;
+  }
 }
