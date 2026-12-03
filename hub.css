@@ -517,6 +517,11 @@ main .cover.wash img {
 .about {
   margin-top: 64px;
 }
+.prose > .follow {
+  font-size: 16px;
+  color: var(--muted);
+  margin-top: 36px;
+}
 .steps {
   display: grid;
   gap: 16px;
