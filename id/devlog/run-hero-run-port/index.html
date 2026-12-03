@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comeback game 2015 kami, plus boss yang dulu nggak jadi rilis</title>
+<meta name="description" content="Run Hero Run rilis tahun 2015. Sebelas tahun kemudian kami rebuild, dan boss naganya akhirnya kelar juga.">
+<link rel="canonical" href="https://curiouscrane.dev/id/devlog/run-hero-run-port/">
+<link rel="alternate" hreflang="en" href="https://curiouscrane.dev/devlog/run-hero-run-port/">
+<link rel="alternate" hreflang="id" href="https://curiouscrane.dev/id/devlog/run-hero-run-port/">
+<link rel="alternate" hreflang="x-default" href="https://curiouscrane.dev/devlog/run-hero-run-port/">
+<link rel="alternate" type="application/rss+xml" title="Curious Crane devlog" href="https://curiouscrane.dev/id/devlog/feed.xml">
+<link rel="icon" type="image/png" href="../../../brand/favicon.png">
+<link rel="apple-touch-icon" href="../../../brand/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Comeback game 2015 kami, plus boss yang dulu nggak jadi rilis","datePublished":"2026-11-29","inLanguage":"id","description":"Run Hero Run rilis tahun 2015. Sebelas tahun kemudian kami rebuild, dan boss naganya akhirnya kelar juga.","author":{"@type":"Organization","name":"Curious Crane","url":"https://curiouscrane.dev/"}}</script>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../hub.css?v=8ab2da34">
+</head>
+<body>
+<main>
+<p class="label"><a href="../">Devlog</a> · 29 November 2026 · <a class="lang" href="../../../devlog/run-hero-run-port/" hreflang="en" lang="en">English</a></p>
+<h1>Comeback game 2015 kami, plus boss yang dulu nggak jadi rilis</h1>
+<p>Bulan November 2015, kami rilis one-tap runner kecil namanya Run Hero Run. Gameplay-nya simpel: tap buat lompat, tap lagi di udara biar lompatnya lebih tinggi. Injak knight atau wizard, dapat poin. Habis rilis, kami bangga sebentar, terus game-nya kami tinggal. Sebelas tahun. Ya gimana, dia juga nggak bakal ke mana-mana.</p>
+<p>Tahun ini akhirnya kami buka lagi project-nya. Hasilnya persis seperti yang kamu bayangkan dari project umur sebelas tahun.</p>
+<h2>Bongkar project lama</h2>
+<p>Untungnya, kode game-nya masih lengkap di git, sampai commit terakhir sebelum rilis (&quot;Back up&quot;, 11 November 2015).</p>
+<p>Sayangnya, cuma itu yang lengkap.</p>
+<p>Build file, art, font, sampai sound, semuanya nggak pernah di-commit. Kayaknya kami yang dulu mikir aset itu opsional. Mau ambil dari app yang ada di App Store juga nggak bisa, soalnya sudah di-compile langsung ke machine code. Nggak bisa dibalikin jadi Java.</p>
+<p>Setelah bongkar-bongkar lagi, ketemu juga art-nya di backup Google Drive dari Mei 2016. Folder Drive paling berjasa yang pernah kami punya. Sprite sheet, font, theme music, dan death sound ada semua di situ. Malah ada bonus yang nggak pernah kepakai di game: background layer, title art versi besar, boss theme, dan empat background stage yang nggak pernah rilis.</p>
+<p>Satu lagi yang bikin kaget: ada empat sprite yang dipotong sama kode lama sampai lima pixel di luar batas sheet-nya. Selama ini kami nggak sadar, karena engine lamanya juga diam saja.</p>
+<figure><img src="sprite-sheet-2016.png" alt="Sprite sheet dari backup 2016. Semua frame di game diambil dari satu gambar ini." loading="lazy"><figcaption>Sprite sheet dari backup 2016. Semua frame di game diambil dari satu gambar ini.</figcaption></figure>
+<h2>Pindah ke Godot</h2>
+<p>Sekarang game-nya pakai Godot. Kami port file satu per satu, dengan struktur yang kira-kira sama. Rules, timing, spawn, dan hitbox-nya juga ikut di-port, dan ternyata lebih gampang di-setup di Godot daripada dulu di libGDX. Sekarang jalannya stabil di 60 tick per detik.</p>
+<p>Sayangnya, nggak semua sound bisa selamat. Musik, boss theme, dan death sound masih yang asli. Sound buat jump, stomp, landing, power-up, dan combo sementara masih placeholder yang kami bikin pakai script kecil. Jadi kalau bunyi stomp-nya kedengaran terlalu happy, nah, itu penyebabnya.</p>
+<h2>Boss yang dulu batal</h2>
+<p>Agustus 2014, kami punya mimpi besar. Tiap stage bakal punya boss sendiri. Kamu lawan dengan gagah berani, lalu kena plot twist. Jadi kami mulai dari satu boss dulu: naga yang muncul dari kiri atas (surprise!). Dalam beberapa minggu dia sudah punya hitbox, stage sendiri, dan soul yang keluar dari musuh yang kamu injak, lalu terbang masuk ke rahangnya. Eh, di commit terakhir sebelum rilis, 120 baris kodenya dihapus semua. Nama commit-nya &quot;Back up&quot;. Yang jelas, naganya nggak ikut di-backup (hehe) (╯°□°)╯.</p>
+<p>Untung kodenya masih ada di git history, jadi kami hidupkan lagi. Rules-nya sama kayak 2015: naganya pelan-pelan masuk dari kiri, dan tiap soul yang sampai ke rahangnya bikin dia kena damage dan mundur. Kalau dia sampai ke tengah layar, dia bakal jatuh menimpa kamu. (Asyik!)</p>
+<p>Yang berubah cuma tuning-nya. Naga versi 2015 mulai dari luar layar dan butuh 10 hit. Banyak banget buat sesuatu yang nggak kelihatan (parah, parah, parah). Vibes-nya Demon&#39;s Souls banget. Sekarang kepalanya kelihatan dari awal, cukup enam hit, dan knockback-nya lebih jauh. Yang manggil dia hantu abu-abu. Satu saja lolos dari layar, The Devourer bakal datang nyari kamu.</p>
+<figure><img src="devourer.jpg" alt="The Devourer muncul dari kiri, health bar-nya di atas." loading="lazy"><figcaption>The Devourer muncul dari kiri, health bar-nya di atas.</figcaption></figure>
+<h2>Menit pertama yang lebih ramah</h2>
+<p>Di versi awal port ini, game-nya dibuka dengan satu card berisi empat rules, padahal kamu belum sempat tap apa-apa. Siapa juga yang baca empat rules (maaf ya!) (・_・;). Kami yang nulis saja nggak baca.</p>
+<figure><img src="four-rules-card.jpg" alt="Card &quot;How to play&quot; yang lama. Belum mulai, sudah ada empat rules." loading="lazy"><figcaption>Card &quot;How to play&quot; yang lama. Belum mulai, sudah ada empat rules.</figcaption></figure>
+<p>Sekarang tutorialnya muncul sambil main: ada ring di sekitar hero waktu knight pertama datang, plus teks pendek kayak &quot;Tap to jump&quot; atau &quot;Land on it&quot;. Kalau meleset, ada hint di dekat musuhnya, misalnya &quot;Tap a little sooner&quot;.</p>
+<p>Semua ini sudah bisa dimainkan di Run Hero Run 1.2. The Devourer sudah nunggu sebelas tahun. Dia mulai nggak sabar.</p>
+<h2>Yang dibahas di sini</h2>
+<ul class="links">
+<li><a href="../../../run-hero/">Run Hero Run!</a></li>
+</ul>
+</main>
+<footer>© 2026 Curious Crane</footer>
+</body>
+</html>
