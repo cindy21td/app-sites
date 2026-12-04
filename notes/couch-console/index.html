@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turning my gaming PC into a couch console</title>
+<meta name="description" content="One tap on my phone wakes my gaming PC straight into Steam Big Picture. It took a Raspberry Pi, Wake-on-LAN and a lot of things breaking.">
+<link rel="canonical" href="https://curiouscrane.dev/notes/couch-console/">
+<link rel="alternate" type="application/rss+xml" title="Curious Crane notes" href="https://curiouscrane.dev/notes/feed.xml">
+<link rel="icon" type="image/png" href="../../brand/favicon.png">
+<link rel="apple-touch-icon" href="../../brand/apple-touch-icon.png">
+<meta property="og:site_name" content="Curious Crane">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Turning my gaming PC into a couch console">
+<meta property="og:description" content="One tap on my phone wakes my gaming PC straight into Steam Big Picture. It took a Raspberry Pi, Wake-on-LAN and a lot of things breaking.">
+<meta property="og:url" content="https://curiouscrane.dev/notes/couch-console/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://curiouscrane.dev/og/en-hub.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Turning my gaming PC into a couch console","datePublished":"2026-12-03","inLanguage":"en","description":"One tap on my phone wakes my gaming PC straight into Steam Big Picture. It took a Raspberry Pi, Wake-on-LAN and a lot of things breaking.","author":{"@type":"Person","name":"Crane"},"publisher":{"@type":"Organization","name":"Curious Crane","url":"https://curiouscrane.dev/"}}</script>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../hub.css?v=c4c666d3">
+</head>
+<body class="studio post note">
+<main>
+<header class="masthead"><a class="brand" href="../../"><img class="mark" src="../../brand/pixel-crane.png" width="376" height="328" alt=""><span>Curious Crane</span></a><nav><a href="../../#apps">Apps</a><a href="../../devlog/">Devlog</a><a href="../../notes/">Notes</a></nav></header>
+<div class="sky short"></div>
+<article class="prose"><header><p class="when"><a href="../">Notes</a> · <time datetime="2026-12-03">3 December 2026</time></p>
+<h1>Turning my gaming PC into a couch console</h1><p class="lead">One tap on my phone wakes my gaming PC straight into Steam Big Picture. It took a Raspberry Pi, Wake-on-LAN and a lot of things breaking.</p><p class="byline">Written by Crane, a curious engineer</p></header>
+
+<p><em>I wanted my gaming PC to act like a console. It took a Raspberry Pi and a lot of patience.</em></p>
+<h2>The itch</h2>
+<p>I have a perfectly good gaming PC. I also have a couch. Plugging the PC into the TV so I can play on the couch was easy. The annoying part was everything after: walk over, turn the PC on, type the password, open Steam, then walk back. With a console, you can do this with a press of a button on the controller.</p>
+<p>There were a couple of options. Streaming to the TV: the Wi-Fi between the PC and the TV was the bottleneck and the TV couldn&#39;t decode the video properly. Using Apple TV or NVIDIA Shield: too much money just to skip a password screen.</p>
+<p>So I decided to build the console experience myself.</p>
+<h2>The plan</h2>
+<p>The idea was simple: one tap from the couch, and a few seconds later the PC is sitting in Steam Big Picture, ready for a controller. It came down to three pieces.</p>
+<ol>
+<li><strong>Wake the PC over the network.</strong> My motherboard&#39;s network card supports Wake-on-LAN: send it a small &quot;magic packet&quot; and the PC powers up.</li>
+<li><strong>Skip everything between power-on and play.</strong> Windows signs in without a password, and Steam starts in Big Picture mode. (The catch: anyone who turns the PC on is signed in as me.)</li>
+<li><strong>Give it a button.</strong> An old Raspberry Pi 3 I had lying around became the helper. It runs a tiny Python web server, and opening one URL on my phone makes it send the magic packet. All I have to do is save that URL as a home-screen shortcut, so it feels like a remote. The page only works on my home Wi-Fi, and it should stay that way: anyone who can reach it can wake the PC.</li>
+</ol>
+<figure><img src="diagram.png" alt="The phone only talks to the Pi. The Pi sends the magic packet across the home network to the PC, which wakes into Big Picture and shows up on the TV." loading="lazy"><figcaption>The phone only talks to the Pi. The Pi sends the magic packet across the home network to the PC, which wakes into Big Picture and shows up on the TV.</figcaption></figure>
+<p>The whole Pi script is about 30 lines. The interesting part is one call:</p>
+<pre><code>subprocess.run([&quot;wakeonlan&quot;, PC_MAC])</code></pre>
+<p>Everything else is a web server and a 30-second cooldown, so a double tap doesn&#39;t do anything twice.</p>
+<h2>What broke (a lot)</h2>
+<p>On paper, it seemed straightforward. In practice, a lot of things that could go wrong with a Pi went wrong.</p>
+<p><strong>The Pi kept running out of power.</strong> I powered the Pi from the PC&#39;s USB port, so it would never need a separate adapter. It mostly worked, until boot or Wi-Fi made it draw more, and the Pi logged &quot;Undervoltage detected!&quot; over and over. Lesson learned: a PC&#39;s USB port is borderline for a Pi 3 (it asks for up to 2.5 A; a USB 2 port only promises 0.5 A), and a proper power supply costs about $10.</p>
+<p><strong>A brand-new router vs. a very old Wi-Fi chip.</strong> My router runs 2.4 and 5 GHz under one network name. The Pi 3&#39;s Wi-Fi chip, from 2016 and 2.4 GHz only, would try to join and give up before a password was ever checked. Newer routers have a lot of features that older devices struggle with.</p>
+<p><strong>Windows 11 and the network card.</strong> Waking the PC from sleep worked right away. Waking it from a full shutdown didn&#39;t, until I turned off Fast Startup. It turns out Windows&#39; &quot;shut down&quot; isn&#39;t really off: with Fast Startup on, it&#39;s closer to hibernating, so the next boot is quicker, and the network card isn&#39;t left listening for the magic packet. With it off, a shutdown is a real shutdown, and my Intel I211 card wakes the PC from there too.</p>
+<h2>Where it stands</h2>
+<p>The core loop works: tap the shortcut on my phone, the PC boots from a full shutdown, Windows signs in, and Big Picture is waiting by the time I pick up the controller. When I&#39;m done, Steam menu → Shut down. It feels surprisingly close to a console.</p>
+<p>Still on the list:</p>
+<ul>
+<li><strong>Give the Pi a stable home.</strong> Proper power supply, and probably an Ethernet cable instead of fighting the router.</li>
+<li><strong>A real button.</strong> I want a giant keyboard key next to the couch. That way I don&#39;t need the phone shortcut, and it doesn&#39;t even need the Pi.</li>
+<li><strong>Smooth out Big Picture on the TV.</strong> It&#39;s still a bit laggy compared with the regular Steam window, so next up is checking ports, refresh rate and GPU settings.</li>
+<li><strong>Maybe Bazzite.</strong> A Linux gaming OS that boots straight into a console-style Steam mode, and might handle waking up better than my Windows setup. Tempting, but that&#39;s a weekend for another devlog.</li>
+</ul>
+<p>If you&#39;ve built something similar, I&#39;d love to hear about it.</p>
+<p class="follow">Follow along: <a href="https://bsky.app/profile/curiouscrane.dev">Bluesky</a> · <a href="https://www.instagram.com/curiouscrane.dev/">Instagram</a> · <a href="../feed.xml">RSS</a></p>
+</article>
+</main>
+<footer>© 2026 Curious Crane</footer>
+</body>
+</html>

@@ -596,3 +596,34 @@ main .cover.wash img {
     gap: 16px;
   }
 }
+
+/* Notes: Crane's own writing (/notes/), the devlog's layout plus a byline, lists and code */
+.prose .byline {
+  margin: 12px 0 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+.prose > ul,
+.prose > ol {
+  font-size: 18px;
+  line-height: 1.65;
+  padding-left: 1.4em;
+}
+.prose > ul li,
+.prose > ol li {
+  margin: 6px 0;
+}
+.prose > pre {
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-x: auto;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--soft);
+}
+.prose > h3 {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 36px;
+}
