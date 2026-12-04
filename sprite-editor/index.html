@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sprite Editor: Free Pixel Art and Animation in the Browser</title>
+    <meta
+      name="description"
+      content="A free pixel art and sprite animation editor that runs in your browser: layers, frames, onion skin, palette, PNG sprite sheets and animated GIFs. No ads, no account; your work saves on your own device."
+    />
+    <link rel="canonical" href="https://curiouscrane.dev/sprite-editor/" />
+    <link rel="icon" href="../brand/favicon.png" />
+    <link rel="stylesheet" href="editor.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <a class="home label" href="../">Curious Crane</a>
+      <span class="label app">Sprite editor</span>
+      <label class="name"
+        ><span class="sr">Sprite name</span><input id="name" value="sprite" spellcheck="false" autocomplete="off"
+      /></label>
+      <nav class="file" aria-label="File">
+        <button type="button" data-cmd="new" title="New sprite">New</button>
+        <button type="button" data-cmd="open" title="Your sprites, or a file">Open</button>
+        <button type="button" data-cmd="save" title="Download the project file (⌘S)">Save file</button>
+        <button type="button" data-cmd="import" title="Bring in a PNG or a sprite sheet">Import</button>
+        <button type="button" data-cmd="resize" title="Change the canvas size">Resize</button>
+        <button type="button" data-cmd="export" class="strong" title="PNG, sprite sheet or GIF">Export</button>
+      </nav>
+      <span class="status label" id="status" role="status"></span>
+    </header>
+
+    <div class="work">
+      <aside class="tools" aria-label="Tools">
+        <div class="toolset" role="radiogroup" aria-label="Tool" id="toolset"></div>
+        <div class="group">
+          <span class="label">Size</span>
+          <div class="sizes" role="radiogroup" aria-label="Brush size" id="sizes"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="opt-mirror" /> Mirror</label>
+        <label class="check"><input type="checkbox" id="opt-filled" /> Fill shapes</label>
+        <div class="group colors">
+          <span class="label">Colours</span>
+          <div class="pair">
+            <label class="swatch big" id="sw-primary" title="Left click colour"
+              ><input type="color" id="c-primary"
+            /></label>
+            <label class="swatch big second" id="sw-secondary" title="Right click colour"
+              ><input type="color" id="c-secondary"
+            /></label>
+          </div>
+          <button type="button" class="small" data-cmd="swap" title="Swap colours (X)">Swap</button>
+        </div>
+      </aside>
+
+      <section class="stage" id="stage">
+        <canvas id="view" aria-label="Drawing canvas"></canvas>
+        <div class="hud label" id="hud"></div>
+        <div class="zoom">
+          <button type="button" data-cmd="zoom-out" title="Zoom out (−)">−</button>
+          <button type="button" data-cmd="fit" title="Fit (0)" id="zoom-label">8×</button>
+          <button type="button" data-cmd="zoom-in" title="Zoom in (+)">+</button>
+        </div>
+      </section>
+
+      <aside class="side">
+        <section class="panel">
+          <div class="panel-head"><span class="label">Preview</span><span class="label" id="fps-out">8 fps</span></div>
+          <div class="preview-box"><canvas id="preview" width="160" height="160"></canvas></div>
+          <input type="range" id="fps" min="1" max="30" value="8" aria-label="Frames per second" />
+          <div class="row">
+            <label class="check"><input type="checkbox" id="opt-onion" /> Onion skin</label>
+            <label class="check"><input type="checkbox" id="opt-grid" checked /> Grid</label>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <span class="label">Palette</span
+            ><button type="button" class="small" data-cmd="palette-add" title="Add the left click colour">Add</button>
+          </div>
+          <div class="swatches" id="palette"></div>
+          <div class="panel-head sub"><span class="label">In this sprite</span></div>
+          <div class="swatches" id="used"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><span class="label">Layers</span></div>
+          <ol class="layers" id="layers"></ol>
+          <div class="btns">
+            <button type="button" class="small" data-cmd="layer-add" title="New layer">New</button>
+            <button type="button" class="small" data-cmd="layer-dup" title="Duplicate layer">Copy</button>
+            <button type="button" class="small" data-cmd="layer-up" title="Move layer up">Up</button>
+            <button type="button" class="small" data-cmd="layer-down" title="Move layer down">Down</button>
+            <button type="button" class="small" data-cmd="layer-merge" title="Merge into the layer below">Merge</button>
+            <button type="button" class="small" data-cmd="layer-del" title="Delete layer">Delete</button>
+          </div>
+          <label class="slider"
+            ><span class="label">Opacity</span><input type="range" id="opacity" min="0" max="100" value="100"
+          /></label>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head"><span class="label">Transform</span></div>
+          <div class="btns">
+            <button type="button" class="small" data-cmd="flip-h" title="Mirror left to right">Flip ↔</button>
+            <button type="button" class="small" data-cmd="flip-v" title="Mirror top to bottom">Flip ↕</button>
+            <button type="button" class="small" data-cmd="rot-cw" title="Quarter turn clockwise">Turn ↻</button>
+            <button type="button" class="small" data-cmd="rot-ccw" title="Quarter turn anticlockwise">Turn ↺</button>
+            <button type="button" class="small" data-cmd="clear" title="Erase everything in the scope">Clear</button>
+          </div>
+          <div class="row">
+            <label class="check"><input type="checkbox" id="scope-frames" /> All frames</label>
+            <label class="check"><input type="checkbox" id="scope-layers" /> All layers</label>
+          </div>
+        </section>
+
+        <details class="panel keys">
+          <summary class="label">Shortcuts</summary>
+          <dl>
+            <dt>P E B</dt>
+            <dd>Pen, eraser, fill</dd>
+            <dt>L R C</dt>
+            <dd>Line, rectangle, ellipse</dd>
+            <dt>I M S D</dt>
+            <dd>Pick colour, move, select, dither</dd>
+            <dt>Shift</dt>
+            <dd>Straight line, square, circle; fill every match</dd>
+            <dt>Alt</dt>
+            <dd>Pick colour while drawing</dd>
+            <dt>Right click</dt>
+            <dd>Draw with the second colour</dd>
+            <dt>Space drag</dt>
+            <dd>Pan (or middle mouse, or two fingers)</dd>
+            <dt>[ ]</dt>
+            <dd>Brush size</dd>
+            <dt>X</dt>
+            <dd>Swap colours</dd>
+            <dt>N</dt>
+            <dd>New frame after this one</dd>
+            <dt>← →</dt>
+            <dd>Previous, next frame</dd>
+            <dt>G K</dt>
+            <dd>Grid, onion skin</dd>
+            <dt>⌘Z ⇧⌘Z</dt>
+            <dd>Undo, redo</dd>
+            <dt>⌘C ⌘X ⌘V</dt>
+            <dd>Copy, cut, paste (images too)</dd>
+            <dt>⌘A, Esc</dt>
+            <dd>Select all, drop the selection</dd>
+            <dt>⌘S</dt>
+            <dd>Save file</dd>
+          </dl>
+        </details>
+      </aside>
+    </div>
+
+    <footer class="frames">
+      <div class="frame-btns">
+        <button type="button" class="small" data-cmd="frame-add" title="New frame after this one (N)">New</button>
+        <button type="button" class="small" data-cmd="frame-dup" title="Duplicate frame">Copy</button>
+        <button type="button" class="small" data-cmd="frame-left" title="Move frame earlier">◀</button>
+        <button type="button" class="small" data-cmd="frame-right" title="Move frame later">▶</button>
+        <button type="button" class="small" data-cmd="frame-del" title="Delete frame">Delete</button>
+      </div>
+      <ol class="strip" id="strip" aria-label="Frames"></ol>
+    </footer>
+
+    <dialog id="dlg-new">
+      <form method="dialog">
+        <h2>New sprite</h2>
+        <p class="note">The sprite you have open stays in Open.</p>
+        <div class="presets" id="new-presets"></div>
+        <div class="fields2">
+          <label
+            ><span class="label">Width</span><input type="number" id="new-w" min="1" max="1024" value="32"
+          /></label>
+          <label
+            ><span class="label">Height</span><input type="number" id="new-h" min="1" max="1024" value="32"
+          /></label>
+        </div>
+        <menu><button value="cancel">Cancel</button><button value="ok" class="strong">Create</button></menu>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-open">
+      <form method="dialog">
+        <h2>Your sprites</h2>
+        <p class="note">Kept in this browser on this device. Save a file now and then to keep a copy anywhere.</p>
+        <ul class="gallery" id="gallery"></ul>
+        <menu>
+          <button type="button" data-cmd="open-file">Open a file…</button><button value="cancel">Close</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-resize">
+      <form method="dialog">
+        <h2>Canvas size</h2>
+        <div class="fields2">
+          <label><span class="label">Width</span><input type="number" id="rs-w" min="1" max="1024" /></label>
+          <label><span class="label">Height</span><input type="number" id="rs-h" min="1" max="1024" /></label>
+        </div>
+        <label class="check"><input type="checkbox" id="rs-scale" /> Stretch the drawing to the new size</label>
+        <span class="label">Anchor</span>
+        <div class="anchor" id="rs-anchor" role="radiogroup" aria-label="Anchor"></div>
+        <menu><button value="cancel">Cancel</button><button value="ok" class="strong">Resize</button></menu>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-export">
+      <form method="dialog">
+        <h2>Export</h2>
+        <div class="fields2">
+          <label
+            ><span class="label">Scale</span
+            ><select id="ex-scale"></select
+          ></label>
+          <label><span class="label">Sheet columns</span><input type="number" id="ex-cols" min="1" value="1" /></label>
+        </div>
+        <p class="note" id="ex-size"></p>
+        <div class="btns wide">
+          <button type="button" data-cmd="ex-png">PNG, this frame</button>
+          <button type="button" data-cmd="ex-sheet">Sprite sheet PNG</button>
+          <button type="button" data-cmd="ex-gif">Animated GIF</button>
+        </div>
+        <p class="note">GIFs keep one transparent colour: pixels under half opacity turn clear.</p>
+        <menu><button value="cancel">Close</button></menu>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-import">
+      <form method="dialog">
+        <h2>Import image</h2>
+        <p class="note" id="im-info"></p>
+        <div class="fields2">
+          <label><span class="label">Frame width</span><input type="number" id="im-w" min="1" max="1024" /></label>
+          <label><span class="label">Frame height</span><input type="number" id="im-h" min="1" max="1024" /></label>
+        </div>
+        <p class="note" id="im-count"></p>
+        <label class="check"><input type="radio" name="im-mode" value="new" checked /> As a new sprite</label>
+        <label class="check"
+          ><input type="radio" name="im-mode" value="add" /> As frames after this one (cropped to this canvas)</label
+        >
+        <menu><button value="cancel">Cancel</button><button value="ok" class="strong">Import</button></menu>
+      </form>
+    </dialog>
+
+    <input type="file" id="file-open" accept=".json,application/json" hidden />
+    <input type="file" id="file-image" accept="image/*" hidden />
+    <script src="sprite-core.js"></script>
+    <script src="editor.js"></script>
+  </body>
+</html>
