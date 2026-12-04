@@ -367,9 +367,13 @@
       const s = prefs.size;
       const o = Math.floor((s - 1) / 2);
       const outline = (hx) => {
-        ctx.strokeStyle = colors.ink;
+        // Black inside white, so the outline shows on light and dark pixels alike.
+        const r = [x0 + (hx - o) * z + 0.5, y0 + (hover.y - o) * z + 0.5, s * z - 1, s * z - 1];
         ctx.lineWidth = 1;
-        ctx.strokeRect(x0 + (hx - o) * z + 0.5, y0 + (hover.y - o) * z + 0.5, s * z - 1, s * z - 1);
+        ctx.strokeStyle = '#ffffff';
+        ctx.strokeRect(r[0] - 1, r[1] - 1, r[2] + 2, r[3] + 2);
+        ctx.strokeStyle = '#000000';
+        ctx.strokeRect(...r);
       };
       outline(hover.x);
       if (prefs.mirror) outline(doc.width - 1 - hover.x - (s - 1) + 2 * o);
