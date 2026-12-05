@@ -18,44 +18,59 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Gridbook Pixel Art Editor","operatingSystem":"iOS","applicationCategory":"DesignApplication","description":"Pixel art editor that keeps every stroke: rewind a sprite to any point, animate with onion skin, dither, and export sprite sheets and GIFs.","inLanguage":"en","url":"https://curiouscrane.dev/pixel-art/","installUrl":"https://apps.apple.com/app/id6829829359","author":{"@type":"Organization","name":"Crane","url":"https://curiouscrane.dev/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","category":"free","description":"Free download, with an optional one-time purchase."},"screenshot":["https://curiouscrane.dev/pixel-art/shots/stroke-strip.jpg","https://curiouscrane.dev/pixel-art/shots/edit-old-stroke.jpg","https://curiouscrane.dev/pixel-art/shots/who-painted-this.jpg"]}</script>
-<link rel="stylesheet" href="../style.css">
+<link rel="icon" type="image/png" href="../brand/favicon.png">
+<link rel="stylesheet" href="../landing.css?v=7fd97967">
+<style>:root{--accent:#006f94;--paper:#f6fafb}@media (prefers-color-scheme:dark){:root{--accent:#8fd8ee;--paper:#0d1416}}</style>
 </head>
 <body class="landing">
 <main>
-<img class="app-icon" src="../icons/pixel-art.png" width="72" height="72" alt="">
-<p class="label">App</p>
+<header class="title">
+<p class="crumb"><a href="../">Curious Crane</a> / <span>App</span></p>
+<div class="title-row">
+<img class="icon" src="../icons/pixel-art.png" width="112" height="112" alt="">
+<div>
 <h1>Gridbook Pixel Art Editor</h1>
 <p class="lead">Restore Any Stroke You Drew</p>
-<p class="badge"><a href="https://apps.apple.com/app/id6829829359?pt=118034385&amp;ct=web-pixel-art&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="150" height="50"></a></p>
-<p>Gridbook is a pixel art editor that keeps every stroke you draw. Under the canvas runs a strip from your first stroke to your newest. Drag it back and the sprite shows exactly how it looked at that point.</p>
-<p>You can also go back to stroke 902 and change just that stroke, while everything you drew afterwards stays where it was.</p>
-<div class="shots">
-<figure><img src="shots/stroke-strip.jpg" alt="Pip at stroke 902 of 1,284. The strip runs from Sunday&#39;s empty outline to today&#39;s finished bird." width="386" height="840" loading="lazy"><figcaption>Pip at stroke 902 of 1,284. The strip runs from Sunday&#39;s empty outline to today&#39;s finished bird.</figcaption></figure>
-<figure><img src="shots/edit-old-stroke.jpg" alt="Stroke 892 recoloured on its own: 45 pixels change, and the 392 strokes after it stay put." width="386" height="840" loading="lazy"><figcaption>Stroke 892 recoloured on its own: 45 pixels change, and the 392 strokes after it stay put.</figcaption></figure>
-<figure><img src="shots/who-painted-this.jpg" alt="Holding a pixel in Pip&#39;s eye: stroke 902, the pencil, cream #FFF4DA, 9:16 PM." width="386" height="840" loading="lazy"><figcaption>Holding a pixel in Pip&#39;s eye: stroke 902, the pencil, cream #FFF4DA, 9:16 PM.</figcaption></figure>
 </div>
-<h2>Three things you can do with an old stroke</h2>
+<p class="badge top"><a href="https://apps.apple.com/app/id6829829359?pt=118034385&amp;ct=web-pixel-art&amp;mt=8"><picture><source srcset="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us" media="(prefers-color-scheme: dark)"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="150" height="50"></picture></a></p>
+</div>
+</header>
+<section class="plate">
+<figure><img src="shots/stroke-strip.jpg" alt="Pip at stroke 902 of 1,284. The strip runs from Sunday&#39;s empty outline to today&#39;s finished bird." width="386" height="840"><figcaption><span class="fig">01<span class="of">/03</span></span>Pip at stroke 902 of 1,284. The strip runs from Sunday&#39;s empty outline to today&#39;s finished bird.</figcaption></figure>
+<div class="text opening"><p>Gridbook is a pixel art editor that keeps every stroke you draw. Under the canvas runs a strip from your first stroke to your newest. Drag it back and the sprite shows exactly how it looked at that point.</p>
+<p>You can also go back to stroke 902 and change just that stroke, while everything you drew afterwards stays where it was.</p></div>
+</section>
+<section class="plate flip">
+<figure><img src="shots/edit-old-stroke.jpg" alt="Stroke 892 recoloured on its own: 45 pixels change, and the 392 strokes after it stay put." width="386" height="840" loading="lazy"><figcaption><span class="fig">02<span class="of">/03</span></span>Stroke 892 recoloured on its own: 45 pixels change, and the 392 strokes after it stay put.</figcaption></figure>
+<div class="text"><h2>Three things you can do with an old stroke</h2>
 <ol>
 <li><strong>Restore</strong> the sprite to it. This goes in as a new step, so the strokes after it stay in the strip.</li>
 <li><strong>Branch</strong> from it. Gridbook starts a second sprite with the history up to that stroke and leaves the first one as it is.</li>
 <li><strong>Edit</strong> that one stroke: remove it or recolour it. If a later fill touched the same area, Gridbook tells you before you commit.</li>
 </ol>
 <p>One limit: a stroke drawn before layers or frames were added or removed can be restored or branched from, but not edited.</p>
-<p>Hold any pixel to see who painted it: the stroke number, the tool, the colour and when. On a Mac, right-click it.</p>
-<h2>Saving, tools and replay</h2>
+<p>Hold any pixel to see who painted it: the stroke number, the tool, the colour and when. On a Mac, right-click it.</p></div>
+</section>
+<section class="plate">
+<figure><img src="shots/who-painted-this.jpg" alt="Holding a pixel in Pip&#39;s eye: stroke 902, the pencil, cream #FFF4DA, 9:16 PM." width="386" height="840" loading="lazy"><figcaption><span class="fig">03<span class="of">/03</span></span>Holding a pixel in Pip&#39;s eye: stroke 902, the pencil, cream #FFF4DA, 9:16 PM.</figcaption></figure>
+<div class="text"><h2>Saving, tools and replay</h2>
 <p>Each stroke is written to the sprite&#39;s file the moment you lift your finger. If the app quits unexpectedly, the sprite reopens with every stroke you&#39;d finished.</p>
-<p>The tools are pencil, eraser, fill, line, rectangle, ellipse, eyedropper, rectangle select and magic wand. Sprites run from 16 × 16 to 512 × 512. Replay plays a sprite back stroke by stroke and shares it as a video (Pip&#39;s takes a while, at 1,284 strokes).</p>
-<h2>What&#39;s free and what Pro adds</h2>
-<p>Free: drawing, the strip and everything you can do from it, up to 3 layers, PNG export at any whole-number scale, video replay, Recently Deleted for 30 days and iCloud backup. No ads, no account.</p>
+<p>The tools are pencil, eraser, fill, line, rectangle, ellipse, eyedropper, rectangle select and magic wand. Sprites run from 16 × 16 to 512 × 512. Replay plays a sprite back stroke by stroke and shares it as a video (Pip&#39;s takes a while, at 1,284 strokes).</p></div>
+</section>
+<div class="notes">
+<section class="note"><h2>What&#39;s free and what Pro adds</h2><div><p>Free: drawing, the strip and everything you can do from it, up to 3 layers, PNG export at any whole-number scale, video replay, Recently Deleted for 30 days and iCloud backup. No ads, no account.</p>
 <p>Gridbook Pro is a one-time purchase, with no subscription. It adds animation with onion skin, GIF export, sprite sheets and tilesets, step sheets, tilemaps, indexed colour, dithering, mirror drawing, up to 32 layers, and opening and saving .aseprite files. Aseprite is a separate desktop editor from another developer, and Gridbook is not affiliated with it or endorsed by it.</p>
 <p>Pro is free for 14 days from the day you install, with nothing to tap and nothing charged. Afterwards every sprite still opens and PNG export stays free.</p>
-<p>Gridbook runs on iPhone, iPad and Mac (with keyboard shortcuts for every tool on the Mac).</p>
-<p class="badge"><a href="https://apps.apple.com/app/id6829829359?pt=118034385&amp;ct=web-pixel-art&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="150" height="50"></a></p>
+<p>Gridbook runs on iPhone, iPad and Mac (with keyboard shortcuts for every tool on the Mac).</p></div></section>
+</div>
+<div class="end">
+<p class="badge"><a href="https://apps.apple.com/app/id6829829359?pt=118034385&amp;ct=web-pixel-art&amp;mt=8"><picture><source srcset="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us" media="(prefers-color-scheme: dark)"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="150" height="50"></picture></a></p>
 <ul class="links">
 <li><a href="privacy/">Privacy policy</a></li>
 <li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a></li>
 <li><a href="mailto:pixel-art@curiouscrane.dev?subject=Gridbook%20Pixel%20Art%20Editor">Support: pixel-art@curiouscrane.dev</a></li>
 </ul>
+</div>
 </main>
 <footer>© 2026 Crane · <a href="mailto:pixel-art@curiouscrane.dev">pixel-art@curiouscrane.dev</a></footer>
 </body>

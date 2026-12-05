@@ -18,43 +18,58 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Shortfield Minesweeper","operatingSystem":"iOS","applicationCategory":"GameApplication","description":"Minesweeper with no ads: every board can be finished by logic, and a shorter route is drawn after each clear. Beginner, expert and custom boards.","inLanguage":"en","url":"https://curiouscrane.dev/minesweeper/","installUrl":"https://apps.apple.com/app/id6837016087","author":{"@type":"Organization","name":"Crane","url":"https://curiouscrane.dev/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","category":"free","description":"Free download, with an optional one-time purchase."},"screenshot":["https://curiouscrane.dev/minesweeper/shots/short-way-8-against-22.jpg","https://curiouscrane.dev/minesweeper/shots/hint-proof.jpg","https://curiouscrane.dev/minesweeper/shots/expert-upright.jpg"]}</script>
-<link rel="stylesheet" href="../style.css">
+<link rel="icon" type="image/png" href="../brand/favicon.png">
+<link rel="stylesheet" href="../landing.css?v=7fd97967">
+<style>:root{--accent:#8e1f6a;--paper:#fbf6fa}@media (prefers-color-scheme:dark){:root{--accent:#ee97cf;--paper:#160d13}}</style>
 </head>
 <body class="landing">
 <main>
-<img class="app-icon" src="../icons/minesweeper.png" width="72" height="72" alt="">
-<p class="label">App</p>
+<header class="title">
+<p class="crumb"><a href="../">Curious Crane</a> / <span>App</span></p>
+<div class="title-row">
+<img class="icon" src="../icons/minesweeper.png" width="112" height="112" alt="">
+<div>
 <h1>Shortfield Minesweeper</h1>
 <p class="lead">Fewer clicks next time. No ads</p>
-<p class="badge"><a href="https://apps.apple.com/app/id6837016087?pt=118034385&amp;ct=web-minesweeper&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="150" height="50"></a></p>
-<p>Shortfield is Minesweeper with one thing added at the end. When you clear a field, the board stays on screen and a short route across the same mines is drawn over it, purple circles joined by straight legs, like a course on an orienteering map. One big number above it gives the route&#39;s clicks, with a bar for the route and one for you.</p>
-<p>Slide along the board to replay the route step by step, or hold still to see your own clicks, with a cross on every click that did nothing. The next board, you play differently. How the route is found has its own devlog post, linked below.</p>
-<div class="shots">
-<figure><img src="shots/short-way-8-against-22.jpg" alt="A Beginner field cleared in 0:58. You took 22 clicks. The short way, in purple, takes 8." width="386" height="840" loading="lazy"><figcaption>A Beginner field cleared in 0:58. You took 22 clicks. The short way, in purple, takes 8.</figcaption></figure>
-<figure><img src="shots/hint-proof.jpg" alt="A hint with its proof. The boxed 1 already has its mine, so the circled cell is safe." width="386" height="840" loading="lazy"><figcaption>A hint with its proof. The boxed 1 already has its mine, so the circled cell is safe.</figcaption></figure>
-<figure><img src="shots/expert-upright.jpg" alt="Expert on a phone, standing up at 16 wide and 30 tall. 55 mines left." width="386" height="840" loading="lazy"><figcaption>Expert on a phone, standing up at 16 wide and 30 tall. 55 mines left.</figcaption></figure>
 </div>
-<h2>The board</h2>
+<p class="badge top"><a href="https://apps.apple.com/app/id6837016087?pt=118034385&amp;ct=web-minesweeper&amp;mt=8"><picture><source srcset="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us" media="(prefers-color-scheme: dark)"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="150" height="50"></picture></a></p>
+</div>
+</header>
+<section class="plate">
+<figure><img src="shots/short-way-8-against-22.jpg" alt="A Beginner field cleared in 0:58. You took 22 clicks. The short way, in purple, takes 8." width="386" height="840"><figcaption><span class="fig">01<span class="of">/03</span></span>A Beginner field cleared in 0:58. You took 22 clicks. The short way, in purple, takes 8.</figcaption></figure>
+<div class="text opening"><p>Shortfield is Minesweeper with one thing added at the end. When you clear a field, the board stays on screen and a short route across the same mines is drawn over it, purple circles joined by straight legs, like a course on an orienteering map. One big number above it gives the route&#39;s clicks, with a bar for the route and one for you.</p>
+<p>Slide along the board to replay the route step by step, or hold still to see your own clicks, with a cross on every click that did nothing. The next board, you play differently. How the route is found has its own devlog post, linked below.</p></div>
+</section>
+<section class="plate flip">
+<figure><img src="shots/hint-proof.jpg" alt="A hint with its proof. The boxed 1 already has its mine, so the circled cell is safe." width="386" height="840" loading="lazy"><figcaption><span class="fig">02<span class="of">/03</span></span>A hint with its proof. The boxed 1 already has its mine, so the circled cell is safe.</figcaption></figure>
+<div class="text"><h2>The board</h2>
 <p>Beginner is 9×9, Intermediate 16×16 and Expert 30×16, which stands upright as 16×30 on a phone (same board, it just stood up). Custom fields go from 5 to 40 cells a side.</p>
 <p>Every board can be finished by logic from the first click, which always opens a space. Classic random in Settings brings back the original&#39;s luck, and the board then says it may need a guess.</p>
-<p>Tap to open, hold to flag, tap a finished number to chord. While you hold, a ring fills around your finger and the flag lands the moment it closes, so a late lift never opens the cell. Hold time goes from 250 to 600 ms, or use the flag button.</p>
-<h2>While you play</h2>
-<p>The only number on screen is mines left. No levels, no stars, no hearts. Hint proves the next safe cell in one line and outlines the number that proves it. Today&#39;s field is one Intermediate board a day, the same for everyone. No streaks, no calendar.</p>
-<h2>What&#39;s free and what Pro adds</h2>
-<p>The free game is the whole game, with no adverts. Shortfield Pro is a one-time purchase of $2.99 that you keep. No subscription, nothing renews. It adds the record:</p>
+<p>Tap to open, hold to flag, tap a finished number to chord. While you hold, a ring fills around your finger and the flag lands the moment it closes, so a late lift never opens the cell. Hold time goes from 250 to 600 ms, or use the flag button.</p></div>
+</section>
+<section class="plate">
+<figure><img src="shots/expert-upright.jpg" alt="Expert on a phone, standing up at 16 wide and 30 tall. 55 mines left." width="386" height="840" loading="lazy"><figcaption><span class="fig">03<span class="of">/03</span></span>Expert on a phone, standing up at 16 wide and 30 tall. 55 mines left.</figcaption></figure>
+<div class="text"><h2>While you play</h2>
+<p>The only number on screen is mines left. No levels, no stars, no hearts. Hint proves the next safe cell in one line and outlines the number that proves it. Today&#39;s field is one Intermediate board a day, the same for everyone. No streaks, no calendar.</p></div>
+</section>
+<div class="notes">
+<section class="note"><h2>What&#39;s free and what Pro adds</h2><div><p>The free game is the whole game, with no adverts. Shortfield Pro is a one-time purchase of $2.99 that you keep. No subscription, nothing renews. It adds the record:</p>
 <ul>
 <li>the Field Book, every board you clear, one to a page with its route (without Pro it shows your latest cleared board)</li>
 <li>the speed sheet, your fastest time, 3BV/s, IOE and more as a trend for each size</li>
 <li>board codes, to send any field to a friend and compare routes</li>
 </ul>
 <p>Coming in 1.1: a shared field carries a link that opens it in a browser, for friends without the app.</p>
-<p>There&#39;s no account. Shortfield runs on iPhone and iPad.</p>
-<p class="badge"><a href="https://apps.apple.com/app/id6837016087?pt=118034385&amp;ct=web-minesweeper&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="150" height="50"></a></p>
+<p>There&#39;s no account. Shortfield runs on iPhone and iPad.</p></div></section>
+</div>
+<div class="end">
+<p class="badge"><a href="https://apps.apple.com/app/id6837016087?pt=118034385&amp;ct=web-minesweeper&amp;mt=8"><picture><source srcset="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us" media="(prefers-color-scheme: dark)"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="150" height="50"></picture></a></p>
 <ul class="links">
 <li><a href="privacy/">Privacy policy</a></li>
 <li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a></li>
 <li><a href="mailto:minesweeper@curiouscrane.dev?subject=Shortfield%20Minesweeper">Support: minesweeper@curiouscrane.dev</a></li>
 </ul>
+</div>
 </main>
 <footer>© 2026 Crane · <a href="mailto:minesweeper@curiouscrane.dev">minesweeper@curiouscrane.dev</a></footer>
 </body>

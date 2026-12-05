@@ -18,43 +18,53 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sizewheel: Duct Calculator","operatingSystem":"iOS","applicationCategory":"UtilitiesApplication","description":"HVAC duct size calculator: CFM, friction rate and velocity for round and rectangular ducts, plus a superheat and subcool charge check with a P-T chart.","inLanguage":"en","url":"https://curiouscrane.dev/sizewheel/","installUrl":"https://apps.apple.com/app/id6817058570","author":{"@type":"Organization","name":"Crane","url":"https://curiouscrane.dev/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","category":"free","description":"Free download, with an optional one-time purchase."},"screenshot":["https://curiouscrane.dev/sizewheel/shots/duct-size-10-in.jpg","https://curiouscrane.dev/sizewheel/shots/rectangles.jpg","https://curiouscrane.dev/sizewheel/shots/charge-in-range.jpg"]}</script>
-<link rel="stylesheet" href="../style.css">
+<link rel="icon" type="image/png" href="../brand/favicon.png">
+<link rel="stylesheet" href="../landing.css?v=7fd97967">
+<style>:root{--accent:#b42d1c;--paper:#fbf6f6}@media (prefers-color-scheme:dark){:root{--accent:#ff7a64;--paper:#160e0d}}</style>
 </head>
 <body class="landing">
 <main>
-<img class="app-icon" src="../icons/sizewheel.png" width="72" height="72" alt="">
-<p class="label">App</p>
+<header class="title">
+<p class="crumb"><a href="../">Curious Crane</a> / <span>App</span></p>
+<div class="title-row">
+<img class="icon" src="../icons/sizewheel.png" width="112" height="112" alt="">
+<div>
 <h1>Sizewheel: Duct Calculator</h1>
 <p class="lead">HVAC Sizer: CFM, Friction Rate</p>
-<p class="badge"><a href="https://apps.apple.com/app/id6817058570?pt=118034385&amp;ct=web-sizewheel&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="150" height="50"></a></p>
-<p>Type in the airflow and your friction rate, and Sizewheel gives you the round size you can actually buy. Not 9.7 inches. Ten. Then it shows the velocity and the friction that 10 in round will really run at, so you know what you&#39;re getting before the shop cuts anything.</p>
-<p>It works like the paper duct wheel in your truck, minus the coffee stain. The math is the handbook&#39;s (ASHRAE Darcy friction with Colebrook, Huebscher equivalents, standard air), and every result says how it got there.</p>
-<div class="shots">
-<figure><img src="shots/duct-size-10-in.jpg" alt="400 CFM at 0.10 comes out at 10 in round, 733 fpm, and 0.085 in/100 ft at the size you&#39;ll buy." width="386" height="840" loading="lazy"><figcaption>400 CFM at 0.10 comes out at 10 in round, 733 fpm, and 0.085 in/100 ft at the size you&#39;ll buy.</figcaption></figure>
-<figure><img src="shots/rectangles.jpg" alt="The same 10 in round as rectangles. 4 × 24 gets flagged for going past 4 : 1." width="386" height="840" loading="lazy"><figcaption>The same 10 in round as rectangles. 4 × 24 gets flagged for going past 4 : 1.</figcaption></figure>
-<figure><img src="shots/charge-in-range.jpg" alt="Superheat on a piston system, +0.2 °F, sitting inside the target band." width="386" height="840" loading="lazy"><figcaption>Superheat on a piston system, +0.2 °F, sitting inside the target band.</figcaption></figure>
 </div>
-<h2>Sizing a run</h2>
+<p class="badge top"><a href="https://apps.apple.com/app/id6817058570?pt=118034385&amp;ct=web-sizewheel&amp;mt=8"><picture><source srcset="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us" media="(prefers-color-scheme: dark)"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="150" height="50"></picture></a></p>
+</div>
+</header>
+<section class="plate">
+<figure><img src="shots/duct-size-10-in.jpg" alt="400 CFM at 0.10 comes out at 10 in round, 733 fpm, and 0.085 in/100 ft at the size you&#39;ll buy." width="386" height="840"><figcaption><span class="fig">01<span class="of">/03</span></span>400 CFM at 0.10 comes out at 10 in round, 733 fpm, and 0.085 in/100 ft at the size you&#39;ll buy.</figcaption></figure>
+<div class="text opening"><p>Type in the airflow and your friction rate, and Sizewheel gives you the round size you can actually buy. Not 9.7 inches. Ten. Then it shows the velocity and the friction that 10 in round will really run at, so you know what you&#39;re getting before the shop cuts anything.</p>
+<p>It works like the paper duct wheel in your truck, minus the coffee stain. The math is the handbook&#39;s (ASHRAE Darcy friction with Colebrook, Huebscher equivalents, standard air), and every result says how it got there.</p></div>
+</section>
+<section class="plate flip">
+<figure><img src="shots/rectangles.jpg" alt="The same 10 in round as rectangles. 4 × 24 gets flagged for going past 4 : 1." width="386" height="840" loading="lazy"><figcaption><span class="fig">02<span class="of">/03</span></span>The same 10 in round as rectangles. 4 × 24 gets flagged for going past 4 : 1.</figcaption></figure>
+<div class="text"><h2>Sizing a run</h2>
 <p>Sizes come from the snap-lock, spiral or flex list, and rectangles round up to even inches so they can be fabbed. Set a Manual D velocity limit per run (supply or return, trunk or branch) if you want one. Check an existing round or rectangular duct for its velocity, friction and equivalent diameter. Convert round to rectangular for any depth, with a warning past 3 : 1 and 4 : 1.</p>
-<p>US units (CFM, in, fpm, in/100 ft) or metric (L/s, mm, m/s, Pa/m), whichever the job uses.</p>
-<h2>Checking the charge on the same visit</h2>
-<p>The Charge tab reads superheat on a piston or subcool on a TXV, on a gauge band that says add, recover or in range. The P-T chart covers R-410A, R-454B, R-32, R-22 and more, with dew and bubble points for the blends.</p>
-<h2>What&#39;s free and what Pro adds</h2>
-<p>Sizing, checking, converting, the charge check and the P-T chart are free, with no limits.</p>
+<p>US units (CFM, in, fpm, in/100 ft) or metric (L/s, mm, m/s, Pa/m), whichever the job uses.</p></div>
+</section>
+<section class="plate">
+<figure><img src="shots/charge-in-range.jpg" alt="Superheat on a piston system, +0.2 °F, sitting inside the target band." width="386" height="840" loading="lazy"><figcaption><span class="fig">03<span class="of">/03</span></span>Superheat on a piston system, +0.2 °F, sitting inside the target band.</figcaption></figure>
+<div class="text"><h2>Checking the charge on the same visit</h2>
+<p>The Charge tab reads superheat on a piston or subcool on a TXV, on a gauge band that says add, recover or in range. The P-T chart covers R-410A, R-454B, R-32, R-22 and more, with dew and bubble points for the blends.</p></div>
+</section>
+<div class="notes">
+<section class="note"><h2>What&#39;s free and what Pro adds</h2><div><p>Sizing, checking, converting, the charge check and the P-T chart are free, with no limits.</p>
 <p>Pro is a one-time purchase, with no subscription. It adds job sheets (sized runs and charge readings saved to the same job, sent to the office as CSV or PDF), an airflow check from the temperature split, saturation corrected for job elevation, the Manual D friction-rate helper, and duct board, flex and flat oval on top of galvanized round.</p>
-<p>It remembers your last inputs and works offline, on iPhone. There&#39;s no account. The App Store still shows the app under its old name until the next update goes out.</p>
-<h2>Free in your browser</h2>
-<ul class="links">
-<li><a href="duct-size-calculator/">Duct size calculator</a></li>
-<li><a href="round-to-rectangular/">Round to rectangular</a></li>
-<li><a href="friction-rate-chart/">Friction rate chart</a></li>
-</ul>
-<p class="badge"><a href="https://apps.apple.com/app/id6817058570?pt=118034385&amp;ct=web-sizewheel&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="150" height="50"></a></p>
+<p>It remembers your last inputs and works offline, on iPhone. There&#39;s no account. The App Store still shows the app under its old name until the next update goes out.</p></div></section>
+<section class="note"><h2>Free in your browser</h2><div><ul class="tools"><li><a href="duct-size-calculator/">Duct size calculator</a></li><li><a href="round-to-rectangular/">Round to rectangular</a></li><li><a href="friction-rate-chart/">Friction rate chart</a></li></ul></div></section>
+</div>
+<div class="end">
+<p class="badge"><a href="https://apps.apple.com/app/id6817058570?pt=118034385&amp;ct=web-sizewheel&amp;mt=8"><picture><source srcset="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/white/en-us" media="(prefers-color-scheme: dark)"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="150" height="50"></picture></a></p>
 <ul class="links">
 <li><a href="privacy/">Privacy policy</a></li>
 <li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a></li>
 <li><a href="mailto:sizewheel@curiouscrane.dev?subject=Sizewheel%3A%20Duct%20Calculator">Support: sizewheel@curiouscrane.dev</a></li>
 </ul>
+</div>
 </main>
 <footer>© 2026 Crane · <a href="mailto:sizewheel@curiouscrane.dev">sizewheel@curiouscrane.dev</a></footer>
 </body>
