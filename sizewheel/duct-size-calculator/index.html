@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duct Size Calculator: CFM and Friction Rate to Round Duct Size</title>
+<meta name="description" content="Free duct size calculator: enter CFM (or L/s) and a friction rate, get the next standard round duct size with its real velocity and friction, for galvanized, duct board or flex.">
+<meta name="apple-itunes-app" content="app-id=6817058570">
+<link rel="canonical" href="https://curiouscrane.dev/sizewheel/duct-size-calculator/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Duct size calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","description":"Enter airflow and a friction rate, get the next standard round duct size with its velocity and friction rate, for galvanized, duct board or flex. US and metric units.","inLanguage":"en","url":"https://curiouscrane.dev/sizewheel/duct-size-calculator/","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Crane","url":"https://curiouscrane.dev/"}}</script>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../tools.css">
+</head>
+<body>
+<main>
+<p class="label"><a href="../">iPhone app</a> · Free tool</p>
+<h1>Duct size calculator</h1>
+<p class="lead">Airflow and friction rate in, the round size you can buy out: the next standard size up, with the velocity and friction it will really run at.</p>
+<ul class="tools-nav">
+<li><a href="./" aria-current="page">Duct size</a></li>
+<li><a href="../round-to-rectangular/">Round to rectangular</a></li>
+<li><a href="../friction-rate-chart/">Friction rate chart</a></li>
+</ul>
+
+<form class="tool" id="f" autocomplete="off" onsubmit="return false">
+<div class="field" style="margin-bottom:14px">
+<span class="legend">Units</span>
+<div class="seg" role="radiogroup" aria-label="Units">
+<input type="radio" name="u" id="u-ip" value="ip" checked><label for="u-ip">US (CFM, in)</label>
+<input type="radio" name="u" id="u-si" value="si"><label for="u-si">Metric (L/s, mm)</label>
+</div>
+</div>
+<div class="fields">
+<div class="field"><label for="cfm">Airflow</label><div class="input"><input id="cfm" inputmode="decimal" value="400"><span class="unit" data-unit="airflow">CFM</span></div></div>
+<div class="field"><label for="fr">Friction rate</label><div class="input"><input id="fr" inputmode="decimal" value="0.08"><span class="unit" data-unit="friction">in. wg/100 ft</span></div></div>
+<div class="field"><label for="mat">Material</label><div class="input"><select id="mat">
+<option value="galvanized">Galvanized steel (smooth)</option>
+<option value="ductBoard">Fibrous duct board</option>
+<option value="flex">Flex, fully stretched</option>
+</select></div></div>
+<div class="field"><label for="list">Size list</label><div class="input"><select id="list">
+<option value="auto">Match the material</option>
+<option value="snapLock">Snap-lock round (3–10, then even to 36 in)</option>
+<option value="spiral">Spiral (3–30, then even to 84 in)</option>
+<option value="flex">Flex (4–10, 12–20 even, 24 in)</option>
+</select></div></div>
+<div class="field"><label for="run">Velocity limit (Manual D)</label><div class="input"><select id="run">
+<option value="">None, friction only</option>
+<option value="supplyTrunk">Supply trunk</option>
+<option value="supplyBranch">Supply branch</option>
+<option value="returnTrunk">Return trunk</option>
+<option value="returnBranch">Return branch</option>
+</select></div></div>
+</div>
+
+<div class="answer" aria-live="polite">
+<p class="label">Round duct</p>
+<p class="big" id="size">10 <small>in</small></p>
+<div class="facts">
+<div><b id="vel">–</b><span>velocity at this size</span></div>
+<div><b id="frAt">–</b><span>friction at this size</span></div>
+<div><b id="exact">–</b><span id="exactLabel">exact size for your friction rate</span></div>
+</div>
+<p class="warn" id="warn"></p>
+<p id="below" class="note"></p>
+<div class="scroll"><table id="near"><thead><tr><th>Size</th><th>Velocity</th><th>Friction</th><th>vs. your rate</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Bold row: the size to buy. Velocities above the chosen Manual D limit are dotted.</p>
+<p><a id="toRect" href="../round-to-rectangular/">Same duct as a rectangle →</a></p>
+</div>
+</form>
+
+<h2>How the size is calculated</h2>
+<p>This is the equal-friction method, worked the way the ASHRAE Handbook (Fundamentals, duct design chapter) does it, at standard air (0.075 lb/ft³):</p>
+<ul>
+<li><strong>Velocity</strong> = airflow ÷ duct area. A 10 in round has 0.545 ft², so 400 CFM moves at 733 fpm.</li>
+<li><strong>Friction per 100 ft</strong> (Darcy) = (12 · f · 100 ÷ D) · 0.075 · (V ÷ 1097)², with D in inches and V in fpm.</li>
+<li><strong>f</strong> comes from the Colebrook equation, solved by iteration, with absolute roughness 0.0003 ft for galvanized steel and 0.003 ft for duct board and stretched flex.</li>
+<li>The calculator finds the exact diameter that gives your friction rate (to 0.001 in), then rounds up to the next size on the list. If you pick a velocity limit, the size also has to keep velocity at or under the Manual D maximum for that run (Table 3-1: 900 fpm for rigid supply, 700 fpm for rigid return and for any flex), and whichever needs the bigger duct governs.</li>
+</ul>
+<p><strong>Worked example:</strong> 400 CFM at 0.10 in. wg/100 ft in galvanized needs 9.68 in exactly. The next snap-lock size is 10 in, which runs at 733 fpm and 0.086 in/100 ft. A 9 in duct would run at 905 fpm and 0.143, well over your rate, which is why the paper wheel would also send you to 10.</p>
+
+<h2>Picking the friction rate</h2>
+<p>ACCA Manual D gets the design friction rate from the blower: available static pressure (what is left after the coil, filter and registers) × 100 ÷ total effective length of the longest run, fittings included. Most residential systems land between 0.06 and 0.18 in. wg/100 ft; this page warns outside that range. Commercial low-pressure work often uses 0.08 to 0.10.</p>
+
+<h2>Things the number doesn’t cover</h2>
+<ul>
+<li>Flex sized here assumes it is pulled tight. Sagging or compressed flex can lose several times the friction shown.</li>
+<li>Sizes are standard nominal (inside) diameters. Duct board and lined duct lose area to the liner: size the clear inside dimension.</li>
+<li>It sizes one section at the airflow you enter. Fittings, registers and the total system pressure are your Manual D or shop calculation.</li>
+<li>Metric results use the same US inch size lists, shown in millimetres (a 10 in duct shows as 254 mm).</li>
+</ul>
+
+<div class="app">
+<p><strong>On the job, use the app.</strong> The iPhone app sizes ducts with the same math, works offline, saves runs to job sheets and adds a superheat and subcool charge check with a P-T chart.</p>
+<a class="button" href="https://apps.apple.com/app/id6817058570">Get it on the App Store</a>
+</div>
+</main>
+<footer>© 2026 Crane · <a href="../">iPhone app</a> · <a href="mailto:sizewheel@curiouscrane.dev">sizewheel@curiouscrane.dev</a></footer>
+<script src="../duct-math.js"></script>
+<script>
+(function () {
+  var D = window.DuctMath;
+  var $ = function (id) { return document.getElementById(id); };
+  var units = 'ip';
+  var params = new URLSearchParams(location.search);
+
+  function storeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+  // Field values in the shown units <-> IP.
+  function readIp() {
+    var cfm = D.parsePositive($('cfm').value);
+    var fr = D.parsePositive($('fr').value);
+    if (units === 'si') { cfm = D.fromSi.airflow(cfm); fr = D.fromSi.friction(fr); }
+    return { cfm: cfm, fr: fr };
+  }
+  function writeFields(cfm, fr) {
+    $('cfm').value = units === 'ip' ? String(+cfm.toFixed(0)) : String(+D.toSi.airflow(cfm).toFixed(0));
+    $('fr').value = units === 'ip' ? String(+fr.toFixed(3)) : String(+D.toSi.friction(fr).toFixed(2));
+  }
+  function labels() {
+    var L = D.UNIT_LABELS[units];
+    document.querySelectorAll('[data-unit]').forEach(function (el) { el.textContent = L[el.getAttribute('data-unit')]; });
+  }
+
+  function sizeText(d) { return D.format.nominal(d, units) + ' ' + D.UNIT_LABELS[units].length; }
+  function velText(v) { return D.format.velocity(v, units) + ' ' + D.UNIT_LABELS[units].velocity; }
+  function frText(f) { return D.format.friction(f, units) + ' ' + D.UNIT_LABELS[units].friction; }
+
+  function render() {
+    var x = readIp();
+    var material = $('mat').value;
+    var listKey = $('list').value === 'auto' ? (material === 'flex' ? 'flex' : 'snapLock') : $('list').value;
+    var run = $('run').value;
+    var limit = run ? D.velocityLimit(run, material) : null;
+    var warn = [];
+    if (!(x.cfm > 0) || !(x.fr > 0)) {
+      $('size').textContent = '–'; $('vel').textContent = $('frAt').textContent = $('exact').textContent = '–';
+      $('warn').textContent = 'Enter airflow and friction rate above zero.';
+      $('below').textContent = ''; $('near').tBodies[0].innerHTML = '';
+      return;
+    }
+    var r = D.sizeRound({ cfm: x.cfm, frictionRate: x.fr, material: material, sizeList: listKey, maxVelocity: limit ? limit.max : null });
+    var L = D.UNIT_LABELS[units];
+    $('exact').textContent = D.format.diameter(r.required, units) + ' ' + L.length;
+    $('exactLabel').textContent = r.governs === 'velocity'
+      ? 'exact size for ' + velText(limit.max) + ' (velocity governs)'
+      : 'exact size for your friction rate';
+    if (r.nominal) {
+      $('size').innerHTML = D.format.nominal(r.nominal.diameter, units) + ' <small>' + L.length + '</small>';
+      $('vel').textContent = velText(r.nominal.velocity);
+      $('frAt').textContent = frText(r.nominal.frictionRate);
+    } else {
+      $('size').textContent = 'Past the list';
+      $('vel').textContent = $('frAt').textContent = '–';
+      warn.push('No size on this list is big enough. Try the spiral list or split the airflow.');
+    }
+    if (x.fr < D.WEDGE.min || x.fr > D.WEDGE.max) {
+      warn.push('Outside Manual D’s ' + frText(D.WEDGE.min).split(' ')[0] + '–' + frText(D.WEDGE.max) + ' range for friction rate.');
+    }
+    if (r.governs === 'velocity') warn.push('The velocity limit, not friction, sets this size: friction alone would allow ' + D.format.diameter(r.exactFriction, units) + ' ' + L.length + '.');
+    $('warn').textContent = warn.join(' ');
+    $('below').textContent = r.below
+      ? 'One size down, ' + sizeText(r.below.diameter) + ' runs at ' + velText(r.below.velocity) + ' and ' + frText(r.below.frictionRate) + '.'
+      : '';
+
+    // Neighbouring sizes on the list.
+    var list = D.ROUND_SIZES[listKey];
+    var i = r.nominal ? list.indexOf(r.nominal.diameter) : list.length - 1;
+    var rows = '';
+    for (var j = Math.max(0, i - 3); j <= Math.min(list.length - 1, i + 3); j++) {
+      var d = list[j];
+      var v = D.velocity(x.cfm, D.roundArea(d));
+      var f = D.frictionRate(x.cfm, d, material);
+      var pct = Math.round((f / x.fr - 1) * 100);
+      var over = limit && v > limit.max ? ' class="over"' : '';
+      rows += '<tr' + (r.nominal && d === r.nominal.diameter ? ' class="pick"' : '') + '><td>' + sizeText(d) + '</td><td' + over + '>' + velText(v) + '</td><td>' + frText(f) + '</td><td>' + (pct > 0 ? '+' : pct < 0 ? '−' : '') + Math.abs(pct) + '%</td></tr>';
+    }
+    $('near').tBodies[0].innerHTML = rows;
+    $('toRect').href = '../round-to-rectangular/?cfm=' + encodeURIComponent(x.cfm.toFixed(1)) + '&fr=' + encodeURIComponent(x.fr.toFixed(4)) + '&mat=' + material + '&u=' + units;
+    storeSet('duct.units', units);
+  }
+
+  function setUnits(u, convert) {
+    if (u === units) return;
+    var x = readIp();
+    units = u;
+    $('u-' + u).checked = true;
+    labels();
+    if (convert && x.cfm > 0 && x.fr > 0) writeFields(x.cfm, x.fr);
+  }
+
+  // Start from the link's values, else the last units used.
+  var startUnits = params.get('u') || storeGet('duct.units');
+  var pc = D.parsePositive(params.get('cfm') || ''), pf = D.parsePositive(params.get('fr') || '');
+  if (startUnits === 'si') setUnits('si', true);
+  if (pc > 0 && pf > 0) writeFields(pc, pf);
+  if (params.get('mat') && D.ROUGHNESS_FT[params.get('mat')]) $('mat').value = params.get('mat');
+
+  document.querySelectorAll('input[name=u]').forEach(function (el) {
+    el.addEventListener('change', function () { setUnits(el.value, true); render(); });
+  });
+  ['cfm', 'fr'].forEach(function (id) { $(id).addEventListener('input', render); });
+  ['mat', 'list', 'run'].forEach(function (id) { $(id).addEventListener('change', render); });
+  render();
+})();
+</script>
+</body>
+</html>
