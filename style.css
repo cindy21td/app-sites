@@ -89,3 +89,65 @@ pre {
   padding: 12px 16px;
   overflow-x: auto;
 }
+
+/* Landing pages: the app's icon, a row of screenshots and the devlog posts that name the app. */
+.app-icon {
+  display: block;
+  border-radius: 16px;
+  border: 2px solid var(--ink);
+  margin-bottom: 12px;
+}
+.landing figure {
+  margin: 24px 0;
+}
+.landing figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+.landing figcaption {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 6px;
+}
+.shots {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin: 24px -16px;
+  padding: 0 16px 8px;
+}
+.shots figure {
+  flex: 0 0 auto;
+  width: min-content;
+  margin: 0;
+  scroll-snap-align: start;
+}
+/* Same height for portrait and landscape shots; the caption wraps to the picture's width. */
+.shots figure img {
+  height: min(420px, 70vh);
+  width: auto;
+  max-width: none;
+}
+.shots figure.wide img {
+  height: auto;
+  width: min(520px, 80vw);
+}
+.posts {
+  list-style: none;
+  padding: 0;
+}
+.posts li {
+  margin: 12px 0;
+}
+.posts a {
+  font-weight: 600;
+}
+.posts .sum {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}

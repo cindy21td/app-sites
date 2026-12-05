@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Powerlifting Warm-Up Planner: When to Warm Up by Attempts Out</title>
+    <meta
+      name="description"
+      content="Free powerlifting warm-up planner: copy your flight off the board and see at how many attempts out to take each warm-up, and about how many minutes away."
+    />
+    <meta name="apple-itunes-app" content="app-id=6836763906" />
+    <link rel="canonical" href="https://curiouscrane.dev/meet-day/warm-up-planner/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Powerlifting warm-up planner",
+        "applicationCategory": "SportsApplication",
+        "operatingSystem": "Any (web browser)",
+        "description": "Enter the flights before yours, the lifters in your flight and your spot in round 1. See the count of attempts out for your opener, when to take each warm-up and about how many minutes that is at a pace.",
+        "inLanguage": "en",
+        "url": "https://curiouscrane.dev/meet-day/warm-up-planner/",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Organization", "name": "Crane", "url": "https://curiouscrane.dev/" }
+      }
+    </script>
+    <link rel="stylesheet" href="../../style.css" />
+    <link rel="stylesheet" href="planner.css" />
+  </head>
+  <body>
+    <main>
+      <p class="label"><a href="../">iPhone app</a> · Free tool</p>
+      <h1>Warm-up planner</h1>
+      <p class="lead">
+        Copy your flight off the board. Each warm-up goes at a count of attempts out, not at a clock time.
+      </p>
+
+      <form class="tool" id="f" autocomplete="off" onsubmit="return false;">
+        <div class="seg" role="radiogroup" aria-label="Lift">
+          <input type="radio" name="lift" id="l-squat" value="squat" checked /><label for="l-squat">Squat</label>
+          <input type="radio" name="lift" id="l-bench" value="bench" /><label for="l-bench">Bench</label>
+          <input type="radio" name="lift" id="l-deadlift" value="deadlift" /><label for="l-deadlift">Deadlift</label>
+        </div>
+        <div class="fields">
+          <div class="field">
+            <label for="before">Flights before yours</label>
+            <div class="input"><input id="before" inputmode="numeric" value="10" aria-describedby="before-hint" /></div>
+            <p class="note" id="before-hint">Lifters in each, like 10, 12. Blank if you lift first.</p>
+          </div>
+          <div class="field">
+            <label for="size">Lifters in your flight</label>
+            <div class="input"><input id="size" type="number" inputmode="numeric" min="1" max="20" value="12" /></div>
+          </div>
+          <div class="field">
+            <label for="spot">Your spot in round 1</label>
+            <div class="input"><input id="spot" type="number" inputmode="numeric" min="1" max="12" value="7" /></div>
+          </div>
+          <div class="field">
+            <label for="opener">Opener</label>
+            <div class="input"><input id="opener" inputmode="decimal" value="140" /><span class="unit">kg</span></div>
+          </div>
+          <div class="field">
+            <label for="pace">Pace per attempt</label>
+            <div class="input"><select id="pace"></select></div>
+          </div>
+        </div>
+
+        <div class="answer" aria-live="polite">
+          <p class="label">Your opener</p>
+          <p class="big" id="out">36 <small>out</small></p>
+          <p class="sub" id="eta"></p>
+          <p class="warn" id="warn"></p>
+          <svg id="track" viewBox="0 0 300 600" role="img" aria-labelledby="track-title">
+            <title id="track-title">Count of attempts out</title>
+          </svg>
+        </div>
+
+        <p class="label">Warm-ups</p>
+        <div class="scroll">
+          <table id="ladder">
+            <thead>
+              <tr>
+                <th scope="col">Weight (kg)</th>
+                <th scope="col">Reps</th>
+                <th scope="col">Go at (out)</th>
+                <th scope="col">When</th>
+                <th scope="col"><span class="visually-hidden">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="row-actions">
+          <button type="button" id="add">Add a warm-up</button>
+          <button type="button" id="reset">Back to the example</button>
+        </div>
+      </form>
+
+      <p class="app-line">
+        <a href="../">Attempts Out</a> for iPhone does this live from the platform: tap each attempt, it measures the
+        pace, and Pro puts the count on your Lock Screen.
+      </p>
+
+      <details>
+        <summary>How the count is worked out</summary>
+        <ul>
+          <li>
+            Each flight lifts all three rounds of a lift before the next flight starts. So before your opener: 3 × the
+            lifters in every flight before yours, plus the lifters ahead of you in round 1. 10 lifters before you and
+            spot 7 is 30 + 6 = 36 out.
+          </li>
+          <li>
+            Minutes are attempts × pace. Until you have tapped three attempts, the app uses 1:00 an attempt; after that
+            it uses the mean of your last six gaps.
+          </li>
+          <li>
+            Flights of 5 or fewer get rest at the end of each round (IPF Technical Rulebook 2026): 1 min for 5 lifters,
+            2 for 4, 3 for 3 or fewer. The opener time includes it; a warm-up's minutes are counted at the pace only, as
+            in the app.
+          </li>
+          <li>
+            In a later flight you can change your opener until 3 attempts before the flight ahead finishes: 3 + (your
+            spot − 1) out.
+          </li>
+          <li>
+            The example ladder is a typical one (empty bar at the start, then a set every 6 attempts), not coaching
+            advice. Put in your own.
+          </li>
+          <li>Only the opener is counted here. In rounds 2 and 3 the order follows the weights, so your spot moves.</li>
+        </ul>
+      </details>
+    </main>
+    <footer>© 2026 Crane · <a href="../">Attempts Out</a></footer>
+    <script src="warm-up-math.js"></script>
+    <script>
+      (function () {
+        var W = window.WarmUpMath;
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+        var KEY = 'meet-day.warm-up-planner.v1';
+        var SVG = 'http://www.w3.org/2000/svg';
+
+        function example() {
+          var lifts = {};
+          W.LIFTS.forEach(function (lift) {
+            lifts[lift] = {
+              position: W.EXAMPLE.positions[lift],
+              opener: W.EXAMPLE.openers[lift],
+              warmUps: W.exampleWarmUps(lift),
+            };
+          });
+          return {
+            lift: 'squat',
+            before: W.EXAMPLE.groupsBefore.join(', '),
+            size: W.EXAMPLE.myGroupSize,
+            pace: W.DEFAULT_PACE_SECONDS,
+            lifts: lifts,
+          };
+        }
+        function load() {
+          try {
+            var s = JSON.parse(localStorage.getItem(KEY));
+            if (s && s.lifts && s.lifts.squat && s.lifts.bench && s.lifts.deadlift) return s;
+          } catch (e) {}
+          return example();
+        }
+        function save() {
+          try {
+            localStorage.setItem(KEY, JSON.stringify(state));
+          } catch (e) {}
+        }
+
+        var state = load();
+        var day = function () {
+          return state.lifts[state.lift];
+        };
+
+        for (var p = W.LIMITS.pace[0]; p <= W.LIMITS.pace[1]; p += W.LIMITS.paceStep) {
+          var o = document.createElement('option');
+          o.value = String(p);
+          o.textContent = W.clock(p);
+          $('pace').appendChild(o);
+        }
+
+        function num(v) {
+          var n = parseFloat(String(v).replace(',', '.'));
+          return isFinite(n) ? n : NaN;
+        }
+
+        function fillForm() {
+          $('l-' + state.lift).checked = true;
+          $('before').value = state.before;
+          $('size').value = state.size;
+          $('spot').value = day().position;
+          $('opener').value = day().opener;
+          $('pace').value = String(state.pace);
+          buildTable();
+        }
+
+        function buildTable() {
+          var body = $('ladder').tBodies[0];
+          body.innerHTML = '';
+          day().warmUps.forEach(function (w, i) {
+            var tr = document.createElement('tr');
+            tr.innerHTML =
+              '<td><input inputmode="decimal" data-k="weight" aria-label="Warm-up ' +
+              (i + 1) +
+              ' weight in kg"></td>' +
+              '<td><input inputmode="numeric" data-k="reps" aria-label="Warm-up ' +
+              (i + 1) +
+              ' reps"></td>' +
+              '<td><input inputmode="numeric" data-k="goAtOut" aria-label="Warm-up ' +
+              (i + 1) +
+              ' goes at this many out"></td>' +
+              '<td class="time"></td>' +
+              '<td><button type="button" class="x" aria-label="Remove warm-up ' +
+              (i + 1) +
+              '">×</button></td>';
+            tr.querySelectorAll('input').forEach(function (input) {
+              var k = input.getAttribute('data-k');
+              input.value = k === 'weight' ? W.kilosText(w.weight) : String(w[k]);
+              input.addEventListener('input', function () {
+                var v = num(input.value);
+                if (!(v > 0)) return;
+                if (k === 'weight') w.weight = Math.round(v * 100) / 100;
+                else if (k === 'reps') w.reps = W.clampInt(v, W.LIMITS.reps[0], W.LIMITS.reps[1]);
+                else w.goAtOut = W.clampInt(v, W.LIMITS.goAtOut[0], W.LIMITS.goAtOut[1]);
+                render();
+              });
+            });
+            tr.querySelector('button').addEventListener('click', function () {
+              day().warmUps.splice(i, 1);
+              buildTable();
+              render();
+            });
+            body.appendChild(tr);
+          });
+        }
+
+        function whenText(r, out) {
+          if (r.goAtOut > out) return 'before the start';
+          if (r.goAtOut === out) return 'at the start';
+          return 'in ' + r.minutes + ' min';
+        }
+
+        function el(name, attrs, text) {
+          var e = document.createElementNS(SVG, name);
+          for (var k in attrs) e.setAttribute(k, attrs[k]);
+          if (text !== undefined) e.textContent = text;
+          return e;
+        }
+
+        // The track: the count from the top of the scale down to the platform, warm-ups marked at their go-points.
+        function drawTrack(r, opener) {
+          var svg = $('track');
+          while (svg.lastChild && svg.lastChild.nodeName !== 'title') svg.removeChild(svg.lastChild);
+          var span = r.span;
+          var row = Math.max(9, Math.min(16, Math.round(440 / span)));
+          var top = 20;
+          var xLine = 46;
+          var xLabel = 92;
+          var y = function (v) {
+            return top + (span - v) * row;
+          };
+          var y0 = y(0);
+          var g = el('g', { 'aria-hidden': 'true' });
+          svg.appendChild(g);
+
+          // Before the first attempt (counts above where you start) is dashed.
+          if (span > r.out)
+            g.appendChild(
+              el('line', {
+                x1: xLine,
+                y1: y(span),
+                x2: xLine,
+                y2: y(r.out),
+                class: 'faint',
+                'stroke-width': 2,
+                'stroke-dasharray': '3 4',
+              }),
+            );
+          g.appendChild(
+            el('line', {
+              x1: xLine,
+              y1: y(Math.min(r.out, span)),
+              x2: xLine,
+              y2: y0,
+              class: 'line',
+              'stroke-width': 3,
+            }),
+          );
+          for (var v = 1; v <= span; v++) {
+            var long = v % 5 === 0;
+            g.appendChild(
+              el('line', {
+                x1: xLine - (long ? 9 : 5),
+                y1: y(v),
+                x2: xLine,
+                y2: y(v),
+                class: v > r.out ? 'faint' : 'line',
+                'stroke-width': long ? 2 : 1,
+              }),
+            );
+            if (v === r.out || (long && Math.abs(v - r.out) > 1)) {
+              g.appendChild(
+                el(
+                  'text',
+                  { x: xLine - 14, y: y(v) + 4, 'text-anchor': 'end', class: v === r.out ? 'num strong' : 'num muted' },
+                  String(v),
+                ),
+              );
+            }
+          }
+          // Where you start: the count when the session's first attempt goes.
+          if (r.out > 0) g.appendChild(el('circle', { cx: xLine, cy: y(r.out), r: 6, class: 'ink' }));
+
+          var items = [];
+          r.rests.forEach(function (m) {
+            if (m.out >= span) return;
+            g.appendChild(
+              el('rect', { x: xLine - 4, y: y(m.out) - 4, width: 8, height: 8, class: 'paper', 'stroke-width': 0 }),
+            );
+            g.appendChild(
+              el('line', {
+                x1: xLine - 7,
+                y1: y(m.out) + 1,
+                x2: xLine + 7,
+                y2: y(m.out) - 5,
+                class: 'line',
+                'stroke-width': 1.5,
+              }),
+            );
+            g.appendChild(
+              el('line', {
+                x1: xLine - 7,
+                y1: y(m.out) + 5,
+                x2: xLine + 7,
+                y2: y(m.out) - 1,
+                class: 'line',
+                'stroke-width': 1.5,
+              }),
+            );
+            items.push({ at: y(m.out), h: 15, lines: [['rest, ' + m.minutes + ' min', 'small muted']] });
+          });
+          if (r.openerWindowClosesAtOut !== null && r.openerWindowClosesAtOut < r.out) {
+            var yw = y(r.openerWindowClosesAtOut);
+            g.appendChild(
+              el('line', {
+                x1: xLine - 12,
+                y1: yw,
+                x2: xLine + 12,
+                y2: yw,
+                class: 'line',
+                'stroke-width': 1.5,
+                'stroke-dasharray': '2 2',
+              }),
+            );
+            items.push({
+              at: yw,
+              h: 15,
+              lines: [['opener change closes at ' + r.openerWindowClosesAtOut, 'small muted']],
+            });
+          }
+          r.warmUps.forEach(function (w) {
+            g.appendChild(
+              el('rect', {
+                x: xLine - 6,
+                y: y(w.goAtOut) - 6,
+                width: 12,
+                height: 12,
+                rx: 2,
+                class: 'paper',
+                'stroke-width': 2.5,
+              }),
+            );
+            items.push({
+              at: y(w.goAtOut),
+              h: 32,
+              lines: [
+                [W.kilosText(w.weight) + ' kg × ' + w.reps, 'strong'],
+                [w.goAtOut + ' out · ' + whenText(w, r.out), 'small muted'],
+              ],
+            });
+          });
+
+          // Labels on the right, in count order, pushed apart so none overlap; a leader line goes back to each mark.
+          items.sort(function (a, b) {
+            return a.at - b.at;
+          });
+          var limit = y0 - 8;
+          items.forEach(function (it, i) {
+            it.top = Math.max(it.at - it.h / 2, i ? items[i - 1].top + items[i - 1].h + 4 : 0);
+          });
+          for (var i = items.length - 1; i >= 0; i--) {
+            var floor = i === items.length - 1 ? limit : items[i + 1].top - 4;
+            if (items[i].top + items[i].h > floor) items[i].top = floor - items[i].h;
+          }
+          var minTop = items.length ? Math.min(0, items[0].top) : 0;
+          items.forEach(function (it) {
+            var cy = it.top + it.h / 2;
+            g.appendChild(
+              el('polyline', {
+                points: [xLine + 8, it.at, xLabel - 18, it.at, xLabel - 6, cy].join(' '),
+                class: 'faint',
+                'stroke-width': 1,
+              }),
+            );
+            it.lines.forEach(function (ln, j) {
+              g.appendChild(el('text', { x: xLabel, y: it.top + 12 + j * 16, class: ln[1] }, ln[0]));
+            });
+          });
+
+          // The platform, with the opener on it.
+          g.appendChild(el('rect', { x: 4, y: y0 - 2, width: 80, height: 22, rx: 3, class: 'ink' }));
+          g.appendChild(
+            el(
+              'text',
+              { x: 44, y: y0 + 13, 'text-anchor': 'middle', class: 'small', style: 'fill: var(--paper)' },
+              'platform',
+            ),
+          );
+          g.appendChild(
+            el(
+              'text',
+              { x: xLabel, y: y0 + 13, class: 'strong' },
+              (opener > 0 ? W.kilosText(opener) + ' kg' : 'Opener') +
+                (r.out > 0 ? ' · about ' + r.etaMinutes + ' min' : ' · first up'),
+            ),
+          );
+
+          svg.setAttribute('viewBox', '0 ' + (minTop - 4) + ' 300 ' + (y0 + 34 - minTop));
+          var said = r.warmUps.map(function (w) {
+            return (
+              W.kilosText(w.weight) + ' kilograms × ' + w.reps + ' at ' + w.goAtOut + ' out, ' + whenText(w, r.out)
+            );
+          });
+          $('track-title').textContent =
+            'Count of attempts out from ' + r.out + ' to the platform. ' + said.join('; ') + '.';
+        }
+
+        function render() {
+          var d = day();
+          var r = W.plan({
+            groupsBefore: W.parseGroups(state.before),
+            myGroupSize: state.size,
+            position: d.position,
+            paceSeconds: state.pace,
+            warmUps: d.warmUps,
+          });
+          $('spot').max = String(r.groups[r.groupIndex]);
+          $('out').innerHTML = r.out + ' <small>out</small>';
+          var eta =
+            r.out > 0
+              ? 'about ' + r.etaMinutes + ' min at ' + W.clock(r.paceSeconds) + ' an attempt'
+              : 'first on the platform';
+          if (r.restSeconds > 0) eta += ', ' + r.restSeconds / 60 + ' min of rest included';
+          $('eta').textContent = eta;
+          var warn = [];
+          if (num(d.position) > r.position)
+            warn.push('Spot ' + d.position + ' is past the last lifter; counted as spot ' + r.position + '.');
+          $('warn').textContent = warn.join(' ');
+
+          var rows = $('ladder').tBodies[0].rows;
+          d.warmUps.forEach(function (w, i) {
+            if (rows[i])
+              rows[i].cells[3].textContent = whenText(
+                { goAtOut: w.goAtOut, minutes: W.minutesUntil(r.out, w.goAtOut, r.paceSeconds) },
+                r.out,
+              );
+          });
+          drawTrack(r, num(d.opener));
+          save();
+        }
+
+        document.querySelectorAll('input[name="lift"]').forEach(function (radio) {
+          radio.addEventListener('change', function () {
+            state.lift = radio.value;
+            fillForm();
+            render();
+          });
+        });
+        $('before').addEventListener('input', function () {
+          state.before = $('before').value;
+          render();
+        });
+        $('size').addEventListener('input', function () {
+          var v = num($('size').value);
+          if (v > 0) state.size = W.clampInt(v, W.LIMITS.groupSize[0], W.LIMITS.groupSize[1]);
+          render();
+        });
+        $('spot').addEventListener('input', function () {
+          var v = num($('spot').value);
+          if (v > 0) day().position = Math.trunc(v);
+          render();
+        });
+        $('opener').addEventListener('input', function () {
+          var v = num($('opener').value);
+          day().opener = v > 0 ? v : 0;
+          render();
+        });
+        $('pace').addEventListener('change', function () {
+          state.pace = Number($('pace').value);
+          render();
+        });
+        $('add').addEventListener('click', function () {
+          day().warmUps.push(W.addedWarmUp(day().warmUps));
+          buildTable();
+          render();
+        });
+        $('reset').addEventListener('click', function () {
+          state = example();
+          fillForm();
+          render();
+        });
+
+        fillForm();
+        render();
+      })();
+    </script>
+  </body>
+</html>
