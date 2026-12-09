@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawing a short route through a cleared Minesweeper board</title>
+<meta name="description" content="When you clear a board in Shortfield, it inks a short route over the same field, like a course on an orienteering map, right next to your own clicks.">
+<link rel="canonical" href="https://curiouscrane.dev/devlog/shortfield-short-route/">
+<link rel="alternate" hreflang="en" href="https://curiouscrane.dev/devlog/shortfield-short-route/">
+<link rel="alternate" hreflang="id" href="https://curiouscrane.dev/id/devlog/shortfield-short-route/">
+<link rel="alternate" hreflang="x-default" href="https://curiouscrane.dev/devlog/shortfield-short-route/">
+<link rel="alternate" type="application/rss+xml" title="Curious Crane devlog" href="https://curiouscrane.dev/devlog/feed.xml">
+<link rel="icon" type="image/png" href="../../brand/favicon.png">
+<link rel="apple-touch-icon" href="../../brand/apple-touch-icon.png">
+<meta property="og:site_name" content="Curious Crane">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Drawing a short route through a cleared Minesweeper board">
+<meta property="og:description" content="When you clear a board in Shortfield, it inks a short route over the same field, like a course on an orienteering map, right next to your own clicks.">
+<meta property="og:url" content="https://curiouscrane.dev/devlog/shortfield-short-route/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://curiouscrane.dev/og/en-shortfield-short-route.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Drawing a short route through a cleared Minesweeper board","datePublished":"2026-12-08","inLanguage":"en","description":"When you clear a board in Shortfield, it inks a short route over the same field, like a course on an orienteering map, right next to your own clicks.","author":{"@type":"Organization","name":"Curious Crane","url":"https://curiouscrane.dev/"}}</script>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../hub.css?v=c4c666d3">
+</head>
+<body class="studio post">
+<main>
+<header class="masthead"><a class="brand" href="../../"><img class="mark" src="../../brand/pixel-crane.png" width="376" height="328" alt=""><span>Curious Crane</span></a><nav><a href="../../#apps">Apps</a><a href="../../#tools">Tools</a><a href="../../devlog/">Devlog</a><a href="../../notes/">Notes</a><a class="lang" href="../../id/devlog/shortfield-short-route/" hreflang="id" lang="id">Bahasa Indonesia</a></nav></header>
+<div class="sky short"></div>
+<article class="prose"><header><p class="when"><a href="../">Devlog</a> · <time datetime="2026-12-08">8 December 2026</time></p>
+<h1>Drawing a short route through a cleared Minesweeper board</h1><p class="lead">When you clear a board in Shortfield, it inks a short route over the same field, like a course on an orienteering map, right next to your own clicks.</p></header>
+
+<p><em>Fair warning: this one&#39;s for the developers. There&#39;s a formula and a bit of pseudo code ahead, and we explain each piece as we go.</em></p>
+<p>Most games of Minesweeper end with a time, a record of how fast you finished the puzzle. Shortfield also ends with that, and a map too. When you clear a board, the app works out a short way through the same field. It inks it over the board, with your own clicks underneath.</p>
+<figure><img src="expert-course.jpg" alt="A cleared Expert board, 99 mines, with the short way inked on top. It looks like a spider walked through the ink." loading="lazy"><figcaption>A cleared Expert board, 99 mines, with the short way inked on top. It looks like a spider walked through the ink.</figcaption></figure>
+<h2>Counting clicks</h2>
+<p>Some Minesweeper players count clicks as closely as the seconds. Their yardstick is called 3BV: how many clicks a board takes if you open it, one piece at a time. Click an empty patch and the whole patch clears at once, so that&#39;s one click. A number that doesn&#39;t touch an empty patch has to be clicked by itself, so that&#39;s one more. Add them up and that&#39;s the board&#39;s 3BV.</p>
+<pre><code>3BV = openings + numbers that touch no opening</code></pre>
+<p>There&#39;s a score for how you did against it, too. Divide the 3BV by your own clicks and you get IOE. Below 1, you took the scenic route. Above 1, you&#39;ve been chording.</p>
+<pre><code>IOE = 3BV ÷ your clicks</code></pre>
+<p>Chording is how you save clicks. Tap a number that already has all its flags and everything else around it opens at once. But every flag costs a click too, so a chord only pays off when it opens more than you spent setting it up. Minesweeper is basically accounting, with a bit of explosions.</p>
+<h2>How the route is found</h2>
+<p>The route comes from our own greedy search over the finished board, where every mine is already known. It takes whatever looks best right now and never plans ahead. Yes, that&#39;s cheating. It&#39;s allowed, it&#39;s a computer. ¯\＿(ツ)＿/¯ Then it goes looking for bargains. At every number it asks: if I chord here, how much of the board does that finish, and what does it cost? The cost is the flags it still has to place, plus the chord itself, plus one more click if the number isn&#39;t open yet. If the best deal finishes more than it costs, it takes it. If not, it clicks the nearest cell that still needs clearing. Ties go to the move nearest the last step, so the legs it draws stay short.</p>
+<p>Here&#39;s the whole loop, minus the bookkeeping:</p>
+<pre><code>while any piece of the board is still closed:
+    for each number on the board:
+        gain = pieces a chord here would finish
+        cost = flags it still needs + 1 for the chord
+               + 1 more if the number isn&#39;t open yet
+        premium = gain - cost
+    best = the number with the biggest premium
+           (ties go to the one nearest the last step)
+    if best.premium &gt; 0:
+        open it if needed, place its flags, chord it
+    else:
+        open the nearest cell that still needs clearing</code></pre>
+<p>The result flags only where a chord pays for it, never takes a flag back, and never uses more clicks than the board&#39;s 3BV. It doesn&#39;t prove anything, though. A greedy search can miss a cleverer line that a strong player would spot. So the app says exactly what it is: &quot;a short way, not always the shortest.&quot; If you beat it on a board, we&#39;d love to see it. (•̀ᴗ•́)و</p>
+<h2>Drawing it like a course</h2>
+<p>The board looks like an old chart:</p>
+<ul>
+<li>parchment for the ground you&#39;ve opened</li>
+<li>a sea-glass wash for what you haven&#39;t</li>
+<li>and an inked coastline between them.</li>
+</ul>
+<p>The route goes on top in purple. The idea is to make it look like a treasure map as you navigate the seas full of mines.</p>
+<figure><img src="replay-step-6.png" alt="Replaying the short way, step 6 of 8. The app&#39;s demo player took 22 clicks, and seven of them earned a cross for not helping." loading="lazy"><figcaption>Replaying the short way, step 6 of 8. The app&#39;s demo player took 22 clicks, and seven of them earned a cross for not helping.</figcaption></figure>
+<h2>Field codes</h2>
+<p>Every field (or board) has a code that rebuilds it exactly. A code looks like <code>SF1-9x9x10-g3K7ZQ1-1F</code>. The <code>SF1</code> at the front is the generator version, so a board made today still comes out the same after the generator changes. Then come the size and mine count, a g for a no-guess board, the random seed in base 36 (digits and letters, so it stays short) and the cell you clicked first. Same code, same mines. And since the route only looks at the mines, same route too.</p>
+<p>When you share a cleared field, the message carries your clicks, the short way&#39;s clicks and the field&#39;s code. In the next update it also links to curiouscrane.dev/minesweeper/f/, a page anyone can open. So you can share it with a friend to prove how well you solved the board, which makes &quot;how many clicks did you take?&quot; a very fair argument. The page has no trackers and makes no network calls.</p>
+<p>Shortfield Minesweeper is on the App Store for iPhone.</p>
+<aside class="about"><h2>In this post</h2>
+<ul class="index">
+<li><a href="../../minesweeper/"><img src="../../icons/minesweeper.png" width="40" height="40" alt="" loading="lazy"><span><span class="t">Shortfield</span><span class="s">Classic minesweeper. After each clear it shows a shorter way through the same board.</span></span></a></li>
+</ul></aside>
+<p class="follow">Follow along: <a href="https://bsky.app/profile/curiouscrane.dev">Bluesky</a> · <a href="https://www.instagram.com/curiouscrane.dev/">Instagram</a> · <a href="../feed.xml">RSS</a></p>
+<nav class="steps"><a rel="prev" class="prev" href="../run-hero-run-port/"><span>Older post</span>We brought back our 2015 game, and the boss we cut from it</a></nav></article>
+</main>
+<footer>© 2026 Curious Crane</footer>
+</body>
+</html>

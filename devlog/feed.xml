@@ -4,5 +4,6 @@
 <link>https://curiouscrane.dev/devlog/</link>
 <description>How we make our apps and games, written up as we go.</description>
 <language>en</language>
+<item><title>Drawing a short route through a cleared Minesweeper board</title><link>https://curiouscrane.dev/devlog/shortfield-short-route/</link><guid>https://curiouscrane.dev/devlog/shortfield-short-route/</guid><pubDate>Tue, 08 Dec 2026 12:00:00 GMT</pubDate><description>When you clear a board in Shortfield, it inks a short route over the same field, like a course on an orienteering map, right next to your own clicks.</description></item>
 <item><title>We brought back our 2015 game, and the boss we cut from it</title><link>https://curiouscrane.dev/devlog/run-hero-run-port/</link><guid>https://curiouscrane.dev/devlog/run-hero-run-port/</guid><pubDate>Sun, 29 Nov 2026 12:00:00 GMT</pubDate><description>Run Hero Run came out in 2015. Eleven years later we rebuilt it and finally finished its dragon boss.</description></item>
 </channel></rss>

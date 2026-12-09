@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menggambar rute pendek di papan Minesweeper yang sudah beres</title>
+<meta name="description" content="Begitu kamu clear papan di Shortfield, app-nya menggambar rute pendek di atas field yang sama, kayak jalur di peta orienteering, di sebelah klik kamu.">
+<link rel="canonical" href="https://curiouscrane.dev/id/devlog/shortfield-short-route/">
+<link rel="alternate" hreflang="en" href="https://curiouscrane.dev/devlog/shortfield-short-route/">
+<link rel="alternate" hreflang="id" href="https://curiouscrane.dev/id/devlog/shortfield-short-route/">
+<link rel="alternate" hreflang="x-default" href="https://curiouscrane.dev/devlog/shortfield-short-route/">
+<link rel="alternate" type="application/rss+xml" title="Curious Crane devlog" href="https://curiouscrane.dev/id/devlog/feed.xml">
+<link rel="icon" type="image/png" href="../../../brand/favicon.png">
+<link rel="apple-touch-icon" href="../../../brand/apple-touch-icon.png">
+<meta property="og:site_name" content="Curious Crane">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Menggambar rute pendek di papan Minesweeper yang sudah beres">
+<meta property="og:description" content="Begitu kamu clear papan di Shortfield, app-nya menggambar rute pendek di atas field yang sama, kayak jalur di peta orienteering, di sebelah klik kamu.">
+<meta property="og:url" content="https://curiouscrane.dev/id/devlog/shortfield-short-route/">
+<meta property="og:locale" content="id_ID">
+<meta property="og:image" content="https://curiouscrane.dev/og/id-shortfield-short-route.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Menggambar rute pendek di papan Minesweeper yang sudah beres","datePublished":"2026-12-08","inLanguage":"id","description":"Begitu kamu clear papan di Shortfield, app-nya menggambar rute pendek di atas field yang sama, kayak jalur di peta orienteering, di sebelah klik kamu.","author":{"@type":"Organization","name":"Curious Crane","url":"https://curiouscrane.dev/"}}</script>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../hub.css?v=c4c666d3">
+</head>
+<body class="studio post">
+<main>
+<header class="masthead"><a class="brand" href="../../"><img class="mark" src="../../../brand/pixel-crane.png" width="376" height="328" alt=""><span>Curious Crane</span></a><nav><a href="../../#apps">App</a><a href="../../#tools">Alat</a><a href="../../devlog/">Devlog</a><a href="../../../notes/" hreflang="en">Notes</a><a class="lang" href="../../../devlog/shortfield-short-route/" hreflang="en" lang="en">English</a></nav></header>
+<div class="sky short"></div>
+<article class="prose"><header><p class="when"><a href="../">Devlog</a> · <time datetime="2026-12-08">8 Desember 2026</time></p>
+<h1>Menggambar rute pendek di papan Minesweeper yang sudah beres</h1><p class="lead">Begitu kamu clear papan di Shortfield, app-nya menggambar rute pendek di atas field yang sama, kayak jalur di peta orienteering, di sebelah klik kamu.</p></header>
+
+<p><em>Peringatan dulu: post ini buat para developer. Bakal ada rumus dan sedikit pseudo code, tapi tiap bagiannya kami jelasin pelan-pelan.</em></p>
+<p>Kebanyakan game Minesweeper selesai dengan satu angka: waktu, alias seberapa cepat kamu nyelesaiin puzzle-nya. Shortfield juga begitu, tapi plus satu peta. Begitu kamu clear papannya, app-nya nyari jalan pendek lewat field yang sama, lalu menggambarnya di atas papan, dengan klik kamu sendiri di bawahnya.</p>
+<figure><img src="expert-course.jpg" alt="Papan Expert yang sudah clear, 99 ranjau, dengan rute pendek di atasnya. Kelihatan kayak ada laba-laba yang nyebur ke tinta." loading="lazy"><figcaption>Papan Expert yang sudah clear, 99 ranjau, dengan rute pendek di atasnya. Kelihatan kayak ada laba-laba yang nyebur ke tinta.</figcaption></figure>
+<h2>Ngitung klik</h2>
+<p>Ada pemain Minesweeper yang ngitung klik seteliti ngitung detik. Patokannya namanya 3BV: berapa klik yang dibutuhin satu papan kalau kamu bukanya satu bagian demi satu bagian. Klik area kosong, satu area langsung kebuka semua, jadi itu satu klik. Angka yang nggak nempel ke area kosong harus diklik sendiri, jadi itu tambah satu. Jumlahin semuanya, ketemu deh 3BV papan itu.</p>
+<pre><code>3BV = opening + angka yang nggak nempel ke opening</code></pre>
+<p>Ada juga skor buat ngukur kamu dibanding angka itu. Bagi 3BV dengan jumlah klik kamu, hasilnya IOE. Di bawah 1, kamu jalan-jalan dulu. Di atas 1, kamu pasti rajin chording.</p>
+<pre><code>IOE = 3BV ÷ klik kamu</code></pre>
+<p>Chording itu cara hemat klik. Tap angka yang flag di sekitarnya sudah lengkap, dan semua kotak lain di sekelilingnya langsung kebuka. Tapi tiap flag juga makan satu klik, jadi chord cuma untung kalau yang kebuka lebih banyak dari klik yang kamu keluarin buat nyiapinnya. Minesweeper itu pada dasarnya akuntansi, cuma ada ledakannya dikit.</p>
+<h2>Gimana rutenya dicari</h2>
+<p>Rutenya datang dari greedy search buatan kami sendiri, dijalanin di papan yang sudah selesai, waktu semua ranjau sudah ketahuan. Dia selalu ambil langkah yang kelihatan paling oke saat itu juga, nggak pernah mikir jauh ke depan. Iya, itu curang. Boleh dong, namanya juga komputer. ¯\＿(ツ)＿/¯ Habis itu dia mulai cari diskonan. Di tiap angka dia nanya: kalau aku chord di sini, seberapa banyak papan yang beres, dan berapa ongkosnya? Ongkosnya itu flag yang masih harus dipasang, plus chord-nya sendiri, plus satu klik lagi kalau angkanya belum kebuka. Kalau deal terbaiknya ngeberesin lebih banyak dari ongkosnya, dia ambil. Kalau nggak, dia klik kotak terdekat yang masih perlu dibuka. Kalau seri, yang menang langkah paling dekat dengan langkah terakhir, biar garis yang digambar tetap pendek-pendek.</p>
+<p>Ini loop lengkapnya, minus urusan administrasinya:</p>
+<pre><code>while any piece of the board is still closed:
+    for each number on the board:
+        gain = pieces a chord here would finish
+        cost = flags it still needs + 1 for the chord
+               + 1 more if the number isn&#39;t open yet
+        premium = gain - cost
+    best = the number with the biggest premium
+           (ties go to the one nearest the last step)
+    if best.premium &gt; 0:
+        open it if needed, place its flags, chord it
+    else:
+        open the nearest cell that still needs clearing</code></pre>
+<p>Hasilnya cuma pasang flag kalau chord-nya bikin untung, nggak pernah nyabut flag, dan nggak pernah lebih dari 3BV papannya. Tapi itu bukan bukti apa-apa. Greedy search bisa kelewatan jalur yang lebih pintar, yang mungkin kelihatan sama pemain jago. Makanya app-nya jujur soal ini: &quot;jalan yang pendek, belum tentu yang paling pendek.&quot; Kalau kamu bisa ngalahin rutenya di satu papan, kami pengen banget lihat. (•̀ᴗ•́)و</p>
+<h2>Digambar kayak jalur lomba</h2>
+<p>Papannya dibikin mirip peta laut zaman dulu:</p>
+<ul>
+<li>kertas perkamen buat area yang sudah kamu buka</li>
+<li>warna hijau laut buat yang belum</li>
+<li>dan garis pantai bertinta di antara keduanya.</li>
+</ul>
+<p>Rutenya digambar di atas, warna ungu. Idenya biar kelihatan kayak peta harta karun, waktu kamu berlayar di lautan penuh ranjau.</p>
+<figure><img src="replay-step-6.png" alt="Replay rute pendek, langkah 6 dari 8. Pemain demo di app-nya butuh 22 klik, dan tujuh di antaranya dapat tanda silang karena nggak ngebantu apa-apa." loading="lazy"><figcaption>Replay rute pendek, langkah 6 dari 8. Pemain demo di app-nya butuh 22 klik, dan tujuh di antaranya dapat tanda silang karena nggak ngebantu apa-apa.</figcaption></figure>
+<h2>Kode field</h2>
+<p>Tiap field (atau papan) punya kode yang bisa bikin ulang papan itu persis sama. Kodenya kira-kira begini: <code>SF1-9x9x10-g3K7ZQ1-1F</code>. <code>SF1</code> di depan itu versi generator-nya, jadi papan yang dibikin hari ini tetap keluar sama walaupun generator-nya nanti berubah. Habis itu ada ukuran dan jumlah ranjau, huruf g buat papan no-guess, seed acaknya dalam basis 36 (angka plus huruf, biar tetap pendek), dan kotak yang pertama kamu klik. Kode sama, ranjau sama. Dan karena rutenya cuma lihat posisi ranjau, rutenya juga sama.</p>
+<p>Waktu kamu share field yang sudah clear, pesannya bawa jumlah klik kamu, jumlah klik rute pendek, dan kode field-nya. Di update berikutnya, pesannya juga bawa link ke curiouscrane.dev/minesweeper/f/, halaman yang bisa dibuka siapa aja. Jadi kamu bisa kirim ke teman buat buktiin seberapa rapi kamu nyelesaiin papannya, dan debat &quot;kamu tadi berapa klik?&quot; jadi adil banget. Halamannya nggak pakai tracker dan nggak manggil jaringan sama sekali.</p>
+<p>Shortfield Minesweeper ada di App Store buat iPhone.</p>
+<aside class="about"><h2>Yang dibahas di sini</h2>
+<ul class="index">
+<li><a href="../../../minesweeper/"><img src="../../../icons/minesweeper.png" width="40" height="40" alt="" loading="lazy"><span><span class="t">Shortfield</span><span class="s">Minesweeper klasik. Tiap clear, kamu dikasih lihat rute lebih pendek di board yang sama.</span></span></a></li>
+</ul></aside>
+<p class="follow">Ikuti kami: <a href="https://bsky.app/profile/curiouscrane.dev">Bluesky</a> · <a href="https://www.instagram.com/curiouscrane.dev/">Instagram</a> · <a href="../feed.xml">RSS</a></p>
+<nav class="steps"><a rel="prev" class="prev" href="../run-hero-run-port/"><span>Post sebelumnya</span>Comeback game 2015 kami, plus boss yang dulu nggak jadi rilis</a></nav></article>
+</main>
+<footer>© 2026 Curious Crane</footer>
+</body>
+</html>
