@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why a duct&#39;s size matters, worked through at 400 CFM</title>
+<meta name="description" content="Ducts carry warm and cool air to every room. Here&#39;s how our iPhone duct calculator picks a size, and why the size matters.">
+<link rel="canonical" href="https://curiouscrane.dev/devlog/sizing-a-duct/">
+<link rel="alternate" hreflang="en" href="https://curiouscrane.dev/devlog/sizing-a-duct/">
+<link rel="alternate" hreflang="id" href="https://curiouscrane.dev/id/devlog/sizing-a-duct/">
+<link rel="alternate" hreflang="x-default" href="https://curiouscrane.dev/devlog/sizing-a-duct/">
+<link rel="alternate" type="application/rss+xml" title="Curious Crane devlog" href="https://curiouscrane.dev/devlog/feed.xml">
+<link rel="icon" type="image/png" href="../../brand/favicon.png">
+<link rel="apple-touch-icon" href="../../brand/apple-touch-icon.png">
+<meta property="og:site_name" content="Curious Crane">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why a duct&#39;s size matters, worked through at 400 CFM">
+<meta property="og:description" content="Ducts carry warm and cool air to every room. Here&#39;s how our iPhone duct calculator picks a size, and why the size matters.">
+<meta property="og:url" content="https://curiouscrane.dev/devlog/sizing-a-duct/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://curiouscrane.dev/og/en-sizing-a-duct.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Why a duct's size matters, worked through at 400 CFM","datePublished":"2026-12-14","inLanguage":"en","description":"Ducts carry warm and cool air to every room. Here's how our iPhone duct calculator picks a size, and why the size matters.","author":{"@type":"Organization","name":"Curious Crane","url":"https://curiouscrane.dev/"}}</script>
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../hub.css?v=c4c666d3">
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"ed50e86b184c4d23b762471319eb1cc7"}'></script>
+</head>
+<body class="studio post">
+<main>
+<header class="masthead"><a class="brand" href="../../"><img class="mark" src="../../brand/pixel-crane.png" width="376" height="328" alt=""><span>Curious Crane</span></a><nav><a href="../../#apps">Apps</a><a href="../../#tools">Tools</a><a href="../../devlog/">Devlog</a><a href="../../notes/">Notes</a><a class="lang" href="../../id/devlog/sizing-a-duct/" hreflang="id" lang="id">Bahasa Indonesia</a></nav></header>
+<div class="sky short"></div>
+<article class="prose"><header><p class="when"><a href="../">Devlog</a> · <time datetime="2026-12-14">14 December 2026</time></p>
+<h1>Why a duct&#39;s size matters, worked through at 400 CFM</h1><p class="lead">Ducts carry warm and cool air to every room. Here&#39;s how our iPhone duct calculator picks a size, and why the size matters.</p></header>
+
+<p>Somewhere in your ceiling, walls or floor, metal tubes carry air from the furnace or air conditioner to every room. Those are ducts. Before anyone installs them, somebody has to decide how wide each one should be.</p>
+<p>For decades, installers did that with a cardboard slide-rule wheel: line up the air on one ring, read the duct size off another. Our iPhone duct calculator does the same job and shows its working. This post follows it through one example from scratch. No HVAC knowledge needed.</p>
+<h2>Why the size matters</h2>
+<p>Think of drinking through a straw. A thin straw makes you suck hard, and the drink rushes through. A wide one is easy, but nobody carries a garden hose around for a milkshake.</p>
+<p>Ducts work the same way. The fan in the furnace only has so much push. Pick a duct that&#39;s too narrow and the air has to squeeze through fast, so the fan works harder and the vents get noisy. Pick one that&#39;s too wide and you&#39;ve paid for a lot of extra metal, then had to find room for it in a ceiling that didn&#39;t have room to spare. The job is finding the size in between.</p>
+<h2>The two numbers you start with</h2>
+<p>The first is airflow: how much air the room needs. In the US, it&#39;s measured in CFM, cubic feet per minute. Picture a box one foot on each side. 400 CFM means 400 of those boxes of air every minute. That&#39;s our example, and it&#39;s the number the app opens with. Working out what a room needs is its own calculation. From how much heating and cooling the room takes. (That one can wait for another post.)</p>
+<p>The second is the friction rate. As air rubs along the inside of a duct, every foot uses up a little of the fan&#39;s push. The friction rate is how much push you&#39;re willing to spend per 100 feet of duct. It&#39;s measured in inches of water, the height that push could lift water up a tube, and the numbers are tiny. Our budget is 0.08 inches, less than a tenth of an inch.</p>
+<p>If you know how much push the fan has to spare and how long the longest run is, the app works the friction rate out for you. Then it checks it against Manual D, the US trade&#39;s handbook for designing home ducts, which wants it between 0.06 and 0.18. Below that, the fan may not have enough push for the layout. Above it, the air is moving fast enough that you should check the noise and the fan size.</p>
+<h2>Finding the size</h2>
+<p>Now the calculator tries diameters until it finds the one that spends exactly the budget. It uses the standard engineering formulas for air rubbing along a pipe, from ASHRAE&#39;s handbook (the reference book HVAC engineers work from). For 400 CFM at 0.08, in ordinary galvanized steel duct, the answer is 10.14 inches.</p>
+<p>Nobody sells a 10.14 inch duct.</p>
+<p>So the calculator rounds up to the next size you can actually buy. Round duct for houses (called snap-lock) comes in 3 to 10 inches by whole inches, then 12 to 36 by twos. So 10.14 rounds up to 12.</p>
+<h2>One size up, or one down?</h2>
+<p>Here&#39;s the part a paper wheel tends to hide. The 12 inch duct moves our 400 CFM at about 509 feet per minute, roughly 6 miles an hour, and spends only 0.035 of the 0.08 budget. Plenty to spare.</p>
+<p>The size below, 10 inches, moves the same air at about 733 feet per minute, roughly 8 miles an hour, and spends 0.085. Just over budget.</p>
+<p>Those speeds come from the one formula in this post worth keeping:</p>
+<pre><code>speed = airflow ÷ opening</code></pre>
+<p>A 12 inch duct has an opening of about 0.79 square feet, so 400 ÷ 0.79 comes to about 509 feet per minute. At 10 inches the opening shrinks to 0.55 square feet, almost a third less room, so the same air has to hurry to 733. Two inches off the width, and the air speeds up to make up for it.</p>
+<p>Speed is the other check, because fast air is loud air. For a branch (a duct feeding one room), Manual D recommends 600 feet per minute and sets 900 as the limit. The 12 inch is under both. The 10 inch is over the recommendation but under the limit.</p>
+<p>So neither answer is wrong. The 10 is a little over budget and a little brisk. The 12 is quiet and roomy, with more metal. On a short run, with push to spare elsewhere, some installers take the 10. On a long one, the 12. The app shows both side by side, so you choose on purpose.</p>
+<figure><img src="web-calculator-400-cfm.png" alt="The free web calculator at 400 CFM and 0.08. The 12 inch is the big number; the 10 inch is the quiet line just below it." loading="lazy"><figcaption>The free web calculator at 400 CFM and 0.08. The 12 inch is the big number; the 10 inch is the quiet line just below it.</figcaption></figure>
+<h2>Bendy ducts and flat ones</h2>
+<p>Not every duct is round metal. Flex duct, the bendy ribbed kind, is rougher inside, so the same air needs 10.78 inches instead of 10.14. The app also notes that installed flex runs higher than its numbers, because the math assumes the flex is fully stretched.</p>
+<p>And when a duct has to fit between floor joists, round won&#39;t go. The app turns our 10.14 inches into rectangles that do the same job, like 8 by 12 inches. It warns you when a rectangle gets long and thin, since a squarer duct uses less metal.</p>
+<p>Want to try your own numbers? There&#39;s a free duct size calculator in the browser at <a href="https://curiouscrane.dev/sizewheel/duct-size-calculator/">curiouscrane.dev/sizewheel/duct-size-calculator/</a>. Our iPhone duct calculator adds saved jobs you can send to the office as a spreadsheet or a PDF. Milkshake not included.</p>
+<aside class="about"><h2>In this post</h2>
+<ul class="index">
+<li><a href="../../ductulator/"><span><span class="t">Sizewheel</span><span class="s">Size round and rectangular ducts from airflow and friction rate, and check the charge on the same job.</span></span></a></li>
+</ul></aside>
+<p class="follow">Follow along: <a href="https://bsky.app/profile/curiouscrane.dev">Bluesky</a> · <a href="https://www.instagram.com/curiouscrane.dev/">Instagram</a> · <a href="../feed.xml">RSS</a></p>
+<nav class="steps"><a rel="prev" class="prev" href="../shortfield-short-route/"><span>Older post</span>Drawing a short route through a cleared Minesweeper board</a></nav></article>
+</main>
+<footer>© 2026 Curious Crane · Visits are counted without cookies (Cloudflare Web Analytics)</footer>
+</body>
+</html>
