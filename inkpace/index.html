@@ -4,30 +4,125 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inkpace: a quiet Mac app for long writing</title>
-<meta name="description" content="Inkpace is a distraction-free writing app for the Mac, with your own music or soft sound behind the page. Plain Markdown files, a session drawn as one ink line, optional Google Drive sync.">
+<meta name="description" content="Inkpace is a writing app for the Mac that shows only your page, with your own music or built-in sounds behind it. Plain Markdown files, a session drawn as one ink line, optional Google Drive sync.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Inkpace","operatingSystem":"macOS 26","applicationCategory":"ProductivityApplication","description":"A distraction-free writing app for the Mac, with your own music or soft sound behind the page.","inLanguage":"en","url":"https://curiouscrane.dev/inkpace/","author":{"@type":"Organization","name":"Crane","url":"https://curiouscrane.dev/"},"offers":{"@type":"Offer","price":"29","priceCurrency":"USD","description":"14-day free trial, then a one-time licence: $29 at launch, then $39."}}</script>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="inkpace.css">
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"ed50e86b184c4d23b762471319eb1cc7"}'></script>
 </head>
 <body>
-<main>
-<p><img src="icon.png" alt="" width="96" height="96"></p>
-<p class="label">Mac app</p>
-<h1>Inkpace</h1>
-<p class="lead">A quiet page for long writing, with your music behind it.</p>
-<p><a href="Inkpace-1.0.0.dmg"><strong>Download for Mac</strong></a> · free for 14 days · macOS 26 or later</p>
-<p>Inkpace is one page and nothing else. No toolbar, no sidebar, no word count staring back. Your music, or soft rain, café or brown noise, plays behind it and lowers when you pause.</p>
-<p>Each session is drawn along the bottom of the page as one ink line: thicker where you wrote steadily, a gap where you stopped. Point at it to look back, and click to jump to that paragraph.</p>
-<p>Your writing is plain Markdown in a folder you choose. Open it in any editor, back it up any way you like. Cut sentences are kept in Scraps, and every session leaves a snapshot.</p>
-<p>WHAT'S IN IT<br>• The page, three moods (Deep Draft, Editing, Journaling) and your own colour looks<br>• The Shelf: projects as folders, seen as a list, cards or a board<br>• Spotify, Apple Music or built-in sound that dips when you stop typing<br>• Optional two-way sync with your Google Drive, where both versions are kept if a page changed in two places<br>• Make one Word, PDF, EPUB or web file from a whole project</p>
-<p>PRICE<br>14 days free, then one licence for good: <strong>$29</strong> at launch, until 14 February 2027, then $39. Free updates to version 1, on up to 3 Macs. After the trial you can always open, read, export and copy your writing.</p>
-<ul class="links">
-<li><a href="Inkpace-1.0.0.dmg">Download for Mac</a></li>
-<li><a href="privacy/">Privacy policy</a></li>
-<li><a href="terms/">Terms</a></li>
-<li><a href="mailto:hello@curiouscrane.dev">Support</a></li>
-</ul>
+<nav class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="icon.png" alt="" width="28" height="28">Inkpace</a>
+    <ul class="navlinks">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="button small" href="Inkpace-1.0.0.dmg">Download</a>
+  </div>
+</nav>
+
+<main id="top">
+
+<header class="hero wrap">
+  <img class="icon" src="icon.png" alt="" width="104" height="104">
+  <p class="eyebrow">Writing app for Mac</p>
+  <h1>A quiet page for long writing.</h1>
+  <p class="lead">Inkpace shows the page you're writing and nothing else, with your music or soft rain playing behind it. Made for novels, essays and journals.</p>
+  <div class="ctas">
+    <a class="button" href="Inkpace-1.0.0.dmg">Download free trial</a>
+    <a class="button ghost" href="https://buy.polar.sh/polar_cl_mEzEgPpkoqFxzK3DeskUoRE5Qw2FdX9eeaeuP0wLBTW">Buy for $29</a>
+  </div>
+  <p class="fine">14 days free · macOS 26 or later</p>
+  <img class="shot" src="img/write-night.jpg" width="1600" height="1105" alt="Inkpace's writing page at night: a few paragraphs of a story in a serif face on a dark page, the current paragraph brightest, and nothing else on screen except a faint word count and the progress line at the bottom.">
+</header>
+
+<section class="facts wrap" aria-label="At a glance">
+  <div><strong>Plain Markdown</strong><span>Every page is an ordinary file in a folder you choose</span></div>
+  <div><strong>No subscription</strong><span>$29 once, at launch</span></div>
+  <div><strong>3 Macs</strong><span>One licence covers up to three</span></div>
+  <div><strong>Works offline</strong><span>No connection needed to write, once your licence is active</span></div>
+</section>
+
+<section class="wrap" id="features">
+  <div class="feature flip">
+    <div class="copy">
+      <p class="label">The sound</p>
+      <h2>Your music, behind the page.</h2>
+      <p>Play Spotify, Apple Music or any player, or use Inkpace's own sounds: rain, café, a gentle stream, a light breeze and three kinds of noise. The volume dips when you stop typing and comes back when you start.</p>
+    </div>
+    <img class="pic narrow" src="img/sounds.jpg" width="1020" height="1140" alt="The Music and Sound panel with its list open: Off, Spotify, Apple Music, Any player, Rain, Café, Brown noise (ticked), Gentle stream, Light breeze, Pink noise and Soft white noise, with a volume slider below.">
+  </div>
+
+  <div class="feature">
+    <div class="copy">
+      <p class="label">The shelf</p>
+      <h2>See a whole project at once.</h2>
+      <p>The Shelf lays out a project's pages as a list, cards or a board, so you can move a chapter from Draft to Revise. Give the project a word goal and a brass line fills in as you write.</p>
+    </div>
+    <img class="pic" src="img/shelf-board.jpg" width="1600" height="1105" alt="The Shelf as a board: a project's pages in Idea, Draft and Revise columns, each card with a title, a line and its word count.">
+  </div>
+
+  <div class="also">
+    <h2>Also in 1.0</h2>
+    <div class="grid">
+      <div class="card"><h3>Three moods</h3><p>Deep Draft, Editing and Journaling, each with its own look and sound.</p></div>
+      <div class="card"><h3>Scraps and snapshots</h3><p>Cut sentences are kept in Scraps, and every session leaves a snapshot you can go back to.</p></div>
+      <div class="card"><h3>Export a whole project</h3><p>One Word, PDF, EPUB or web file from every page in it.</p></div>
+      <div class="card"><h3>Google Drive sync</h3><p>Two-way, and off until you turn it on. If a page changed in two places, Inkpace keeps both versions.</p></div>
+      <div class="card"><h3>Split page</h3><p>Open your notes or another chapter beside the page you're writing. It stays closed until you ask for it.</p></div>
+      <div class="card"><h3>A session as one ink line</h3><p>Each session is drawn along the bottom of the page, thicker where you wrote steadily and broken where you stopped. Click the line to jump back to that paragraph.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="price wrap" id="pricing">
+  <p class="label">Pricing</p>
+  <p class="amount">$29</p>
+  <p class="then">once, at launch until 14 February 2027 (then $39)</p>
+  <ul>
+    <li>Try every feature free for 14 days</li>
+    <li>Free updates to version 1</li>
+    <li>On up to 3 of your Macs</li>
+    <li>After the trial you can always open, read, export and copy your writing</li>
+  </ul>
+  <div class="ctas">
+    <a class="button" href="https://buy.polar.sh/polar_cl_mEzEgPpkoqFxzK3DeskUoRE5Qw2FdX9eeaeuP0wLBTW">Buy for $29</a>
+    <a class="button ghost" href="Inkpace-1.0.0.dmg">Try it free</a>
+  </div>
+  <p class="fine">Polar handles the checkout and emails you a licence key. In Inkpace, choose Enter Licence and paste it in.</p>
+</section>
+
+<section class="faq wrap" id="faq">
+  <h2>Questions</h2>
+  <details><summary>Is it a subscription?</summary><p>No. You pay once, and updates to version 1 are free.</p></details>
+  <details><summary>What happens when the trial ends?</summary><p>You can still open, read, export and copy everything you wrote. Writing new words needs a licence.</p></details>
+  <details><summary>Where is my writing kept?</summary><p>On your Mac, in Documents › Inkpace unless you pick another folder. You can open the files in any text editor and back them up however you like.</p></details>
+  <details><summary>Which Macs does it run on?</summary><p>Any Mac with macOS 26 or later.</p></details>
+  <details><summary>Do I need Spotify or Apple Music?</summary><p>No. Inkpace has its own sounds, and you can also write in silence. If you do use a player, ⌘M plays and pauses it from the page.</p></details>
+  <details><summary>Is it on the Mac App Store?</summary><p>No, you download it here. Apple has notarised it, and it installs its own updates.</p></details>
+  <details><summary>I have a question or found a bug.</summary><p>Write to <a href="mailto:hello@curiouscrane.dev">hello@curiouscrane.dev</a>. This is our first version, so we'd love to hear what works and what doesn't.</p></details>
+</section>
+
+<section class="closing wrap">
+  <h2>Try Inkpace free for 14 days.</h2>
+  <div class="ctas">
+    <a class="button" href="Inkpace-1.0.0.dmg">Download free trial</a>
+    <a class="button ghost" href="https://buy.polar.sh/polar_cl_mEzEgPpkoqFxzK3DeskUoRE5Qw2FdX9eeaeuP0wLBTW">Buy for $29</a>
+  </div>
+</section>
+
 </main>
-<footer>© 2026 Crane · <a href="mailto:hello@curiouscrane.dev">hello@curiouscrane.dev</a></footer>
+<footer>
+  <div class="wrap">
+    <span>© 2026 Crane · <a href="mailto:hello@curiouscrane.dev">hello@curiouscrane.dev</a></span>
+    <ul>
+      <li><a href="privacy/">Privacy</a></li>
+      <li><a href="terms/">Terms</a></li>
+      <li><a href="mailto:hello@curiouscrane.dev">Support</a></li>
+      <li><a href="/">Curious Crane</a></li>
+    </ul>
+  </div>
+</footer>
 </body>
 </html>
